@@ -4,7 +4,8 @@ Drop real files at these exact paths and they activate automatically (no code ch
 
 | Path                                       | Usage                                  | Aspect ratio         |
 | ------------------------------------------ | -------------------------------------- | -------------------- |
-| `/public/images/logo.svg`                  | Brand emblem (header & footer)         | Square               |
+| `/public/images/logo-mark.png`             | MR monogram (header, hero signature)   | Transparent, any     |
+| `/public/images/logo-full.png`             | Full-name logo (footer)                | Transparent, any     |
 | `/public/images/dr-marva-portrait.webp`    | Hero physician portrait                | `4:5`                |
 | `/public/images/result-{id}-before.webp`   | Results gallery — "before" photo       | Square / `4:3` (md+) |
 | `/public/images/result-{id}-after.webp`    | Results gallery — "after" photo        | Square / `4:3` (md+) |

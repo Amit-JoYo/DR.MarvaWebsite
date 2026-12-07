@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ZoomIn } from "lucide-react";
+import { MessageCircle, ZoomIn } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { getWhatsAppLink } from "@/lib/whatsapp";
 import { ImagePlaceholder } from "./ImagePlaceholder";
 import { BrandMark, LOGO_MARK } from "./BrandMark";
 import { MediaImage } from "./MediaImage";
@@ -38,6 +39,23 @@ export function Hero() {
               ))}
             </div>
           </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={getWhatsAppLink(t.contact.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-navy px-7 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-sage-ink"
+            >
+              <MessageCircle className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
+              {t.hero.cta}
+            </a>
+            <a
+              href="#results"
+              className="inline-flex min-h-12 items-center rounded-full border border-navy px-7 py-3 text-base font-medium text-navy transition-colors hover:border-sage-ink hover:text-sage-ink"
+            >
+              {t.hero.secondaryCta}
+            </a>
+          </div>
         </div>
 
         <div className="relative mx-auto w-full max-w-md pb-8 md:col-span-5 md:max-w-none">
@@ -59,8 +77,8 @@ export function Hero() {
               <ZoomIn className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </span>
           </button>
-          <div           className="glass-card pointer-events-none absolute bottom-0 start-6 rounded-2xl px-7 py-4">
-                      <BrandMark {...LOGO_MARK} label={t.hero.signature} className="h-24" />
+          <div className="glass-card pointer-events-none absolute bottom-0 start-6 rounded-2xl px-7 py-4">
+            <BrandMark {...LOGO_MARK} label={t.hero.signature} className="h-24" />
           </div>
         </div>
       </div>

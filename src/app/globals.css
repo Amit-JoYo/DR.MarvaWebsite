@@ -31,7 +31,6 @@
   /* --dm-* are set live by the design panel; unset, they fall back to the site fonts. */
   --font-sans: var(--dm-body, var(--font-assistant));
   --font-serif: var(--dm-heading, var(--font-source-serif), var(--font-frank-ruhl), Georgia, serif);
-  --font-script: var(--font-great-vibes), cursive;
 }
 
 html {

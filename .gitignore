@@ -42,3 +42,6 @@ next-env.d.ts
 
 # private project brief (not published with the public preview repo)
 Master.txt
+
+# original logo artwork (large JPG sources); the optimized PNGs live in public/images
+/images/

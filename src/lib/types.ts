@@ -70,6 +70,7 @@ export interface Translations {
     langToggleLabel: string;
     langSwitchAria: string;
     menuLabel: string;
+    cta: string;
   };
   a11y: {
     skipToContent: string;
@@ -101,6 +102,18 @@ export interface Translations {
     philosophy: string[];
     portraitAlt: string;
     signature: string;
+    cta: string;
+    secondaryCta: string;
+  };
+  visit: {
+    heading: string;
+    subtext: string;
+    steps: { title: string; body: string }[];
+  };
+  faq: {
+    heading: string;
+    subtext: string;
+    items: { question: string; answer: string }[];
   };
   results: {
     heading: string;
@@ -144,6 +157,19 @@ export interface Translations {
     whatsappMessage: string;
     detailsTitle: string;
     phoneLabel: string;
+    form: {
+      title: string;
+      text: string;
+      nameLabel: string;
+      phoneLabel: string;
+      treatmentLabel: string;
+      treatmentUnsure: string;
+      noteLabel: string;
+      optional: string;
+      submit: string;
+      privacy: string;
+      messageIntro: string;
+    };
   };
   footer: FooterCopy;
   accessibility: {

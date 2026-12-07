@@ -13,12 +13,14 @@ export const en: Translations = {
     { href: "#results", label: "Results" },
     { href: "#treatments", label: "Treatments" },
     { href: "#materials", label: "Materials" },
+    { href: "#faq", label: "FAQ" },
     { href: "#contact", label: "Contact" },
   ],
   header: {
     langToggleLabel: "עב | EN",
     langSwitchAria: "מעבר לעברית",
     menuLabel: "Menu",
+    cta: "Book a consultation",
   },
   a11y: {
     skipToContent: "Skip to main content",
@@ -54,6 +56,81 @@ export const en: Translations = {
     ],
     portraitAlt: "Dr. Marva — Licensed Physician in Aesthetic Medicine",
     signature: "Dr. Marva",
+    cta: "Book a consultation",
+    secondaryCta: "See results",
+  },
+  visit: {
+    heading: "Your first visit",
+    subtext: "No pressure and no surprises. Here is what to expect, from the first conversation to the final result.",
+    steps: [
+      {
+        title: "A conversation",
+        body: "We talk about what bothers you and what you would like to change, and look at your face and skin together.",
+      },
+      {
+        title: "A personal plan",
+        body: "You get an honest recommendation, including what we advise against, and a clear explanation of your options.",
+      },
+      {
+        title: "Treatment",
+        body: "Only when you feel comfortable. It is done gently, in small steps, and we check the result together as we go.",
+      },
+      {
+        title: "Follow-up",
+        body: "We explain aftercare, you can ask us anything afterwards, and we plan any follow-up together.",
+      },
+    ],
+  },
+  faq: {
+    heading: "Questions people often ask",
+    subtext: "Straight answers to the things most people want to know before booking.",
+    items: [
+      {
+        question: "Does it hurt?",
+        answer:
+          "Most people feel only a small pinch or some pressure. Where it helps we use numbing cream, and many fillers contain a numbing ingredient. We go gently and stop if you need a break.",
+      },
+      {
+        question: "Will I look \"done\"?",
+        answer:
+          "No. The aim is for you to look like yourself, rested and balanced. We work in small amounts, and you can always add a little more later.",
+      },
+      {
+        question: "How much does it cost?",
+        answer:
+          "The price depends on the treatment and how much is needed. You get a clear price at the consultation, before anything is done.",
+      },
+      {
+        question: "How long do the results last?",
+        answer:
+          "It depends on the treatment. Botulinum toxin usually lasts about 3 to 4 months, fillers from several months to a year or more, and skin treatments build up over a series of sessions.",
+      },
+      {
+        question: "Is there downtime?",
+        answer:
+          "Usually very little. Some people have mild redness, swelling or small marks for a few days. We explain what to expect for your specific treatment.",
+      },
+      {
+        question: "Is it safe?",
+        answer:
+          "Treatments are done by a licensed physician using approved products. Like any medical treatment they carry some risks, which we go through with you at the consultation. In some situations, such as pregnancy, it is best to wait.",
+      },
+      {
+        question: "What if I don't like the result?",
+        answer:
+          "Hyaluronic acid filler can be dissolved if needed, and botulinum toxin wears off on its own. Tell us as soon as you have a concern and we will look at it together.",
+      },
+      {
+        question: "How do I prepare?",
+        answer:
+          "Come with clean skin and tell us about any medicines or supplements you take. Before some treatments we ask you to avoid alcohol and certain supplements. We give you specific instructions when you book.",
+      },
+      {
+        question: "How do I book?",
+        answer:
+          "Message us on WhatsApp, fill in the short form below, or call. We will find a time for your consultation.",
+      },
+    ],
   },
   results: {
     heading: "Clinical Results",
@@ -453,6 +530,19 @@ export const en: Translations = {
     whatsappMessage: "Hello Dr. Marva, I'd like to book a consultation.",
     detailsTitle: "Clinic Details",
     phoneLabel: "Phone",
+    form: {
+      title: "Send us a message",
+      text: "Fill in a few details and WhatsApp opens with your message ready to send.",
+      nameLabel: "Your name",
+      phoneLabel: "Phone number",
+      treatmentLabel: "Treatment you're interested in",
+      treatmentUnsure: "Not sure yet",
+      noteLabel: "Anything you'd like us to know",
+      optional: "optional",
+      submit: "Continue on WhatsApp",
+      privacy: "Nothing is sent until you press send in WhatsApp.",
+      messageIntro: "Hello Dr. Marva, I'd like to book a consultation.",
+    },
   },
   footer: {
     license: "Licensed Physician No. XXXXX",

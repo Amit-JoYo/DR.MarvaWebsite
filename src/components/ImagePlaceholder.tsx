@@ -29,8 +29,6 @@ interface ImagePlaceholderProps {
   aspectClassName: string;
   roundedClassName?: string;
   className?: string;
-  /** Tiny slots (logo) can't fit a path label, so show a monogram and expose the path via title. */
-  compact?: boolean;
 }
 
 /**
@@ -46,7 +44,6 @@ export function ImagePlaceholder({
   aspectClassName,
   roundedClassName = "rounded-2xl",
   className = "",
-  compact = false,
 }: ImagePlaceholderProps) {
   const { failed, imgRef, onError } = useImageFallback(src);
 
@@ -72,12 +69,7 @@ export function ImagePlaceholder({
           className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
         />
       )}
-      {failed && compact && (
-        <div className="absolute inset-0 flex items-center justify-center font-serif text-sm font-semibold text-sage-ink">
-          DM
-        </div>
-      )}
-      {failed && !compact && (
+      {failed && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center text-slate-500">
           <span dir="ltr" className="break-all px-2 font-mono text-[11px] sm:text-xs">{src}</span>
           <span className="text-xs">{label}</span>

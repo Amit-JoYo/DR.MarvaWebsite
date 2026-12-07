@@ -1,4 +1,6 @@
 import { Contact } from "@/components/Contact";
+import { Faq } from "@/components/Faq";
+import { FirstVisit } from "@/components/FirstVisit";
 import { Hero } from "@/components/Hero";
 import { Materials } from "@/components/Materials";
 import { Results } from "@/components/Results";
@@ -11,6 +13,8 @@ export default function HomePage() {
       <Results />
       <Treatments />
       <Materials />
+      <FirstVisit />
+      <Faq />
       <Contact />
     </main>
   );

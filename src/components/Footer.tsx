@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/lib/language-context";
-import { ImagePlaceholder } from "./ImagePlaceholder";
+import { BrandMark, LOGO_FULL } from "./BrandMark";
 
 // Static to keep SSR/CSR output identical and avoid non-deterministic values
 // during prerendering; bump alongside yearly content updates.
@@ -19,16 +19,8 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-6 pb-28 pt-12 md:pb-12">
         <div className="grid gap-10 text-start sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link href={`/${lang}/`} prefetch={false} className="flex items-center gap-3">
-              <ImagePlaceholder
-                src="/images/logo.svg"
-                alt=""
-                label={lang === "he" ? "לוגו" : "Logo"}
-                aspectClassName="aspect-square h-10 w-10"
-                roundedClassName="rounded-full"
-                compact
-              />
-              <span className="font-serif text-base font-semibold text-navy">{brand}</span>
+            <Link href={`/${lang}/`} prefetch={false} aria-label={brand} className="inline-block">
+              <BrandMark {...LOGO_FULL} label={brand} className="w-56 sm:w-64" />
             </Link>
             <p className="mt-4 text-sm text-muted">{footer.license}</p>
           </div>
@@ -62,7 +54,7 @@ export function Footer() {
           <Link
             href={`/${lang}/accessibility/`}
             prefetch={false}
-            className="underline underline-offset-4 transition-colors hover:text-sage-ink"
+            className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-sage-ink"
           >
             {footer.accessibilityLink}
           </Link>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Assistant, Frank_Ruhl_Libre, Great_Vibes, Source_Serif_4 } from "next/font/google";
+import { Assistant, Frank_Ruhl_Libre, Source_Serif_4 } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AccessibilityMenu } from "@/components/AccessibilityMenu";
@@ -30,12 +30,6 @@ const sourceSerif = Source_Serif_4({
 const frankRuhl = Frank_Ruhl_Libre({
   variable: "--font-frank-ruhl",
   subsets: ["hebrew", "latin"],
-});
-
-const greatVibes = Great_Vibes({
-  variable: "--font-great-vibes",
-  subsets: ["latin"],
-  weight: "400",
 });
 
 type RouteParams = { params: Promise<{ lang: string }> };
@@ -98,7 +92,7 @@ export default async function RootLayout({ children, params }: RouteParams & { c
       dir={t.dir}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${assistant.variable} ${sourceSerif.variable} ${frankRuhl.variable} ${greatVibes.variable} h-full antialiased`}
+      className={`${assistant.variable} ${sourceSerif.variable} ${frankRuhl.variable} h-full antialiased`}
     >
       <body id="top" className="flex min-h-full flex-col text-navy">
         <Script id="a11y-boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: A11Y_BOOT_SCRIPT }} />
