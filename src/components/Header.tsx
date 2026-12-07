@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import { ImagePlaceholder } from "./ImagePlaceholder";
+import { BrandMark, LOGO_MARK } from "./BrandMark";
 
 export function Header() {
   const { t, lang, otherLang } = useLanguage();
@@ -16,14 +16,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-hairline bg-porcelain/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
         <Link href={`/${lang}/`} prefetch={false} className="flex shrink-0 items-center gap-3">
-          <ImagePlaceholder
-            src="/images/logo.svg"
-            alt=""
-            label={lang === "he" ? "לוגו" : "Logo"}
-            aspectClassName="aspect-square h-10 w-10"
-            roundedClassName="rounded-full"
-            compact
-          />
+          <BrandMark {...LOGO_MARK} className="h-14 sm:h-16" />
           <span className="font-serif text-lg font-semibold tracking-tight text-navy">{brand}</span>
         </Link>
 

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ZoomIn } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
 import { ImagePlaceholder } from "./ImagePlaceholder";
+import { BrandMark, LOGO_MARK } from "./BrandMark";
 import { MediaImage } from "./MediaImage";
 import { Modal } from "./Modal";
 
@@ -58,14 +59,8 @@ export function Hero() {
               <ZoomIn className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
             </span>
           </button>
-          <div className="glass-card pointer-events-none absolute bottom-0 start-6 rounded-2xl px-7 py-2.5">
-            <span
-              dir="ltr"
-              aria-label={t.hero.signature}
-              className="font-script text-4xl leading-none text-navy"
-            >
-              {t.hero.signature}
-            </span>
+          <div           className="glass-card pointer-events-none absolute bottom-0 start-6 rounded-2xl px-7 py-4">
+                      <BrandMark {...LOGO_MARK} label={t.hero.signature} className="h-24" />
           </div>
         </div>
       </div>

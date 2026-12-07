@@ -18,8 +18,12 @@ export interface ResultCard {
 /** Shown in the "learn more" panel of a treatment or material. */
 export interface DetailInfo {
   overview: string;
+  /** Plain-language steps of what actually happens. */
+  howItWorks: string[];
   goodFor: string[];
   facts: { label: string; value: string }[];
+  /** Honest practical notes: limits, aftercare, who should wait. */
+  goodToKnow: string[];
 }
 
 export interface TreatmentCard {
@@ -121,8 +125,10 @@ export interface Translations {
   };
   details: {
     learnMore: string;
+    howItWorksTitle: string;
     goodForTitle: string;
     expectTitle: string;
+    goodToKnowTitle: string;
     brandsTitle: string;
     note: string;
     bookCta: string;

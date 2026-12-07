@@ -47,6 +47,21 @@ export function DetailDialog({ item, onClose }: DetailDialogProps) {
 
           <p className="mt-5 text-base leading-relaxed text-muted">{item.details.overview}</p>
 
+          <h4 className="mt-6 font-serif text-lg font-semibold text-navy">{t.details.howItWorksTitle}</h4>
+          <ol className="mt-3 space-y-3">
+            {item.details.howItWorks.map((step, index) => (
+              <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-navy">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sage-ink text-xs font-semibold text-white"
+                >
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+
           <h4 className="mt-6 font-serif text-lg font-semibold text-navy">{t.details.goodForTitle}</h4>
           <ul className="mt-3 space-y-2">
             {item.details.goodFor.map((point) => (
@@ -66,6 +81,16 @@ export function DetailDialog({ item, onClose }: DetailDialogProps) {
               </div>
             ))}
           </dl>
+
+          <h4 className="mt-6 font-serif text-lg font-semibold text-navy">{t.details.goodToKnowTitle}</h4>
+          <ul className="mt-3 space-y-2">
+            {item.details.goodToKnow.map((point) => (
+              <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
+                <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sage" />
+                {point}
+              </li>
+            ))}
+          </ul>
 
           <p className="mt-6 text-xs leading-relaxed text-muted">{t.details.note}</p>
 

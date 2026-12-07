@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbf9f6;
-  --foreground: #152238;
+  --background: #e6ece3;
+  --foreground: #1b3a2a;
 }
 
 /* Plain @theme (not inline) so utilities read var(--color-*), letting the high-contrast mode and the design panel override them. */
 @theme static {
-  --color-porcelain: #fbf9f6;
+  --color-porcelain: #f3f6f1;
   --color-surface: #ffffff;
-  --color-hairline: #cfd9cb;
-  --color-navy: #152238;
-  /* Darkened from slate-500 so small text still reaches 4.5:1 on the sage section tints. */
-  --color-muted: #4f5d70;
+  --color-hairline: #bccab8;
+  /* Dark forest green for headings and strong text; the body text is a touch lighter. */
+  --color-navy: #1b3a2a;
+  --color-muted: #2f4a3a;
   --color-sage: #8a9a86;
   --color-sage-dark: #738670;
-  /* Darker sage for small text and hover fills: #738670 is only ~3.5:1 on the mist tint. */
-  --color-sage-ink: #5a6b56;
+  /* Mid green for small accent text and hover fills; keep it at 4.5:1 or better on the page background. */
+  --color-sage-ink: #3a6347;
   --color-mist: #f1f4f0;
   /* Section bands, from light to deep, so the page reads as layered sage rather than white. */
   --color-sage-soft: #e6ece3;
   --color-sage-wash: #d9e2d5;
-  --color-page-top: #e9efe6;
-  --color-page: #f7f9f5;
+  --color-page-top: #e6ece3;
+  --color-page: #e6ece3;
 }
 
 @theme inline {

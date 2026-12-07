@@ -11,17 +11,17 @@ export const DESIGN_PANEL_ENABLED =
 export const DESIGN_STORAGE_KEY = "design-settings";
 
 export const COLOR_TOKENS = [
-  { key: "navy", label: "Headings & strong text", cssVar: "--color-navy", fallback: "#152238" },
-  { key: "muted", label: "Body text", cssVar: "--color-muted", fallback: "#4f5d70" },
+  { key: "navy", label: "Headings & strong text", cssVar: "--color-navy", fallback: "#1b3a2a" },
+  { key: "muted", label: "Body text", cssVar: "--color-muted", fallback: "#2f4a3a" },
   { key: "sage", label: "Sage accent (lines, glow)", cssVar: "--color-sage", fallback: "#8a9a86" },
-  { key: "sageInk", label: "Sage text & buttons", cssVar: "--color-sage-ink", fallback: "#5a6b56" },
+  { key: "sageInk", label: "Sage text & buttons", cssVar: "--color-sage-ink", fallback: "#3a6347" },
   { key: "sageSoft", label: "Section tint", cssVar: "--color-sage-soft", fallback: "#e6ece3" },
   { key: "sageWash", label: "Hero & footer tint", cssVar: "--color-sage-wash", fallback: "#d9e2d5" },
   { key: "mist", label: "Badges & icon circles", cssVar: "--color-mist", fallback: "#f1f4f0" },
-  { key: "porcelain", label: "Header & dialogs", cssVar: "--color-porcelain", fallback: "#fbf9f6" },
-  { key: "hairline", label: "Borders", cssVar: "--color-hairline", fallback: "#cfd9cb" },
-  { key: "pageTop", label: "Page glow (top)", cssVar: "--color-page-top", fallback: "#e9efe6" },
-  { key: "page", label: "Page background", cssVar: "--color-page", fallback: "#f7f9f5" },
+  { key: "porcelain", label: "Header & dialogs", cssVar: "--color-porcelain", fallback: "#f3f6f1" },
+  { key: "hairline", label: "Borders", cssVar: "--color-hairline", fallback: "#bccab8" },
+  { key: "pageTop", label: "Page glow (top)", cssVar: "--color-page-top", fallback: "#e6ece3" },
+  { key: "page", label: "Page background", cssVar: "--color-page", fallback: "#e6ece3" },
 ] as const;
 
 export type ColorKey = (typeof COLOR_TOKENS)[number]["key"];
@@ -33,7 +33,15 @@ export const DEFAULT_COLORS = Object.fromEntries(COLOR_TOKENS.map((token) => [to
 >;
 
 export const PALETTE_PRESETS: { name: string; colors: ColorOverrides }[] = [
-  { name: "Sage (current)", colors: {} },
+  { name: "Dark green text (default)", colors: {} },
+  {
+    name: "Teal / cyan text",
+    colors: {
+      navy: "#0b4a56",
+      muted: "#16535f",
+      sageInk: "#0e6676",
+    },
+  },
   {
     name: "Airy sage",
     colors: {

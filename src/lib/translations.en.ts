@@ -127,7 +127,17 @@ export const en: Translations = {
         description: "Platelet-rich plasma from your own blood to stimulate skin and hair regeneration.",
         details: {
           overview:
-            "PRP is a treatment based on platelet-rich plasma prepared from your own blood. The plasma is injected into the facial skin or scalp to encourage natural regeneration and improve skin and hair quality.",
+            "PRP uses your own blood to help your skin and hair renew themselves. A small blood sample is taken and spun to concentrate the part that is rich in natural healing and growth factors, and that is then placed back into the skin or scalp. Because it comes from you, it is a gentle, natural approach.",
+          howItWorks: [
+            "A small blood sample is taken, just like a routine blood test.",
+            "The sample is spun in a machine to separate the golden, platelet-rich plasma.",
+            "The plasma is placed into the skin or scalp with very fine needles, usually after numbing cream.",
+          ],
+          goodToKnow: [
+            "It works gradually. Skin and hair usually look better over a few weeks to a few months, not overnight.",
+            "Most people go straight back to daily life, though the skin can look red or slightly bumpy for a day or two.",
+            "It isn't right for everyone, for example with certain blood conditions or an active infection, so we check this at your consultation.",
+          ],
           goodFor: ["Tired or dull-looking skin", "Uneven skin texture", "Thinning or weakened hair"],
           facts: [
             { label: "Session length", value: "About 45 to 60 minutes" },
@@ -142,7 +152,17 @@ export const en: Translations = {
         description: "Subtle lip definition and enhancement that maintains a natural look.",
         details: {
           overview:
-            "Subtle lip shaping with hyaluronic acid, focusing on proportion, symmetry and border definition without losing a natural look.",
+            "A small amount of hyaluronic acid, a soft gel made from a substance your body already produces, is placed in the lips to add softness, shape or definition. The goal is lips that look like yours, only a little fuller or more balanced, never obviously \"done\".",
+          howItWorks: [
+            "We talk about what you'd like and look at the shape and balance of your lips and face.",
+            "The area is numbed, and many fillers also contain a numbing ingredient.",
+            "The gel is placed slowly in small amounts and shaped as we go, so you can see the result in a mirror.",
+          ],
+          goodToKnow: [
+            "Lips are often a little swollen for the first days, so the final look appears after about two weeks.",
+            "Small bruises can happen. We'll tell you what to avoid beforehand, such as alcohol and certain supplements.",
+            "If you ever don't like the result, hyaluronic acid can be dissolved.",
+          ],
           goodFor: ["Lips that have lost volume", "Asymmetry", "An undefined lip border"],
           facts: [
             { label: "Session length", value: "About 30 to 45 minutes" },
@@ -157,7 +177,17 @@ export const en: Translations = {
         description: "Refining and balancing the lower facial contour.",
         details: {
           overview:
-            "Refining and balancing the jawline and chin with precise filler placement, creating a balanced, defined profile that suits your facial structure.",
+            "Small amounts of filler are placed along the jaw and chin to make the lower face look more defined and balanced, from the front and from the side. The aim is to work with your own bone structure, not to change who you are.",
+          howItWorks: [
+            "We look at your face from the front and the side to see where a little support would help.",
+            "Filler is placed along the jaw and chin in small, precise amounts.",
+            "We check the shape together as we go and adjust before finishing.",
+          ],
+          goodToKnow: [
+            "Swelling and tenderness settle within a few days, and the final shape is clearest after about two weeks.",
+            "Results depend on your bone structure and skin. Sometimes a different treatment suits you better, and we'll tell you honestly.",
+            "You can usually return to normal activities the same day, but skip hard exercise for a day or so.",
+          ],
           goodFor: ["An undefined jawline", "A receding chin", "Profile imbalance"],
           facts: [
             { label: "Session length", value: "About 30 to 60 minutes" },
@@ -172,7 +202,17 @@ export const en: Translations = {
         description: "Treatments to improve skin uniformity, elasticity and overall quality.",
         details: {
           overview:
-            "A combination of medical treatments to improve skin evenness, elasticity and overall quality, tailored to your skin type and goals.",
+            "This is about making your skin smoother, more even and fresher-looking. Depending on your skin, we may combine gentle treatments such as skin boosters, peels or PRP into a plan made for you, rather than offering one treatment for everyone.",
+          howItWorks: [
+            "We look closely at your skin: texture, tone, dryness, pores and sensitivity.",
+            "We build a plan with one or a few treatments, spread over several weeks.",
+            "Between visits you get simple skin-care and sun-protection advice to help the results last.",
+          ],
+          goodToKnow: [
+            "Real skin improvement is gradual. Most people notice a change after a few sessions.",
+            "Sun protection matters a lot, both during and after treatment.",
+            "Some treatments cause a few days of redness or peeling, so we plan them around events in your calendar.",
+          ],
           goodFor: ["Uneven skin texture", "Dull or less elastic skin", "Visible pores"],
           facts: [
             { label: "Session length", value: "About 30 to 45 minutes" },
@@ -187,7 +227,17 @@ export const en: Translations = {
         description: "Treating the forehead, glabella and crow's feet.",
         details: {
           overview:
-            "Precise relaxation of the expression muscles in the forehead, between the brows and around the eyes using botulinum toxin, while preserving a natural expression.",
+            "A very small amount of botulinum toxin (the same type of treatment many people know as \"Botox\") is placed in specific muscles so they move a little less. When those muscles relax, the lines they cause soften and new lines form more slowly. You can still smile and show expression.",
+          howItWorks: [
+            "We watch how your face moves when you frown, raise your brows and smile.",
+            "A few tiny injections are placed with a very fine needle in the chosen spots.",
+            "Most people are done in about 15 minutes, usually without needing numbing.",
+          ],
+          goodToKnow: [
+            "It takes a few days to start working and up to about two weeks to reach its full effect.",
+            "For the first few hours, avoid rubbing the area, and skip intense exercise for the rest of the day.",
+            "It isn't suitable during pregnancy or breastfeeding, or with certain muscle conditions.",
+          ],
           goodFor: ["Forehead lines", "Lines between the brows", "Crow's feet around the eyes"],
           facts: [
             { label: "Session length", value: "About 15 to 20 minutes" },
@@ -202,7 +252,17 @@ export const en: Translations = {
         description: "Gentle under-eye filling to reduce a tired or hollow appearance.",
         details: {
           overview:
-            "Gentle filling of the tear trough to soften a tired or hollow look, using a careful technique suited to this delicate area. Suitability is determined at an in-person assessment.",
+            "The tear trough is the hollow, sometimes shadowed line under the eyes that can make you look tired even when you feel fine. A small amount of soft hyaluronic acid filler is placed to smooth the hollow and soften the shadow. It is a delicate area, so it is done carefully, and only if it suits you.",
+          howItWorks: [
+            "We examine the area at rest and in different light, because not every dark circle is caused by a hollow.",
+            "A very soft filler is placed in tiny amounts, with a fine needle or a thin, blunt-tipped tube (a cannula).",
+            "We check the result together before you leave.",
+          ],
+          goodToKnow: [
+            "Dark circles caused by pigment or thin skin may not improve with filler. We'll tell you honestly if another treatment is better.",
+            "Swelling can take a little longer to settle here, so it's best not to book this right before an important event.",
+            "Only a careful, small amount is used, to keep the area looking natural and not puffy.",
+          ],
           goodFor: ["A tired look under the eyes", "A hollow beneath the eye", "Dark shadowing caused by lost volume"],
           facts: [
             { label: "Session length", value: "About 30 minutes" },
@@ -217,7 +277,17 @@ export const en: Translations = {
         description: "Refining nasal contours with precise filler placement, without surgery.",
         details: {
           overview:
-            "Refining the nasal line and improving the profile with precise filler placement — no surgery and no lengthy recovery. Suitable for subtle changes only.",
+            "Without surgery, small amounts of filler are placed along the nose to smooth a small bump, lift a drooping tip or even out the profile. It is done in a short appointment, with no lengthy recovery. It is meant for subtle adjustments, not for making the nose smaller overall.",
+          howItWorks: [
+            "We look at your nose from the front, the side and below, and talk honestly about what can and can't be changed.",
+            "Numbing cream is applied, then the filler is placed in tiny amounts in precise spots.",
+            "We check the shape together and refine it before finishing.",
+          ],
+          goodToKnow: [
+            "Filler adds volume, so it can't make a nose smaller. It works by making the nose look straighter or more balanced.",
+            "The nose has delicate blood vessels, so this treatment should only be done by an experienced doctor, with great care.",
+            "The results are temporary and fade gradually, so you can see how you like it before considering anything bigger.",
+          ],
           goodFor: ["Mild asymmetry", "A slight bump on the nasal bridge", "A low nasal tip"],
           facts: [
             { label: "Session length", value: "About 30 to 45 minutes" },
@@ -239,7 +309,17 @@ export const en: Translations = {
         brands: ["Dysport", "Xeomin"],
         details: {
           overview:
-            "An approved medical product that temporarily relaxes specific expression muscles, smoothing dynamic lines. The dose is set individually to preserve natural movement.",
+            "Botulinum toxin is a purified protein that, in tiny doses, tells a muscle to relax for a few months. It is one of the most studied treatments in aesthetic medicine. Placed in the right spots, it softens the lines caused by frowning, squinting and raising the brows.",
+          howItWorks: [
+            "It blocks the signal that tells a small muscle to contract, so the muscle moves a little less.",
+            "The skin above is no longer creased all day, so lines soften.",
+            "The effect wears off on its own over a few months and the muscle returns to normal.",
+          ],
+          goodToKnow: [
+            "Dysport and Xeomin work in a similar way. Dysport often starts working a little sooner, while Xeomin is a \"pure\" form without added proteins. We choose what suits you.",
+            "The dose is set individually, so your face still moves naturally.",
+            "It isn't recommended during pregnancy or breastfeeding, or with certain muscle conditions.",
+          ],
           goodFor: ["Forehead and between-the-brow lines", "Crow's feet", "Reducing the deepening of expression lines"],
           facts: [
             { label: "Brands", value: "Dysport, Xeomin" },
@@ -255,7 +335,17 @@ export const en: Translations = {
         brands: ["Stylage", "Restylane"],
         details: {
           overview:
-            "A filler based on hyaluronic acid, a substance found naturally in the body. Used to restore volume, define contours and improve skin hydration, and it can be dissolved if needed.",
+            "Hyaluronic acid is a clear gel made of a substance your body naturally produces. It holds water, which is why it adds volume and softness. Fillers use a specially processed version that lasts for months, and it is used to shape the lips, jawline, under-eyes and nose.",
+          howItWorks: [
+            "The gel is placed under the skin with a fine needle or a thin, blunt-tipped tube.",
+            "It fills the area, supports the tissue and attracts water to keep it soft.",
+            "Over the months your body slowly absorbs it, so the result is not permanent.",
+          ],
+          goodToKnow: [
+            "Stylage and Restylane are well-known brands, made in different firmness levels: softer gels for lips and under-eyes, firmer ones for the chin and jawline.",
+            "It can be dissolved with a special enzyme if needed, which makes it a forgiving option.",
+            "Small bruises or swelling are common and usually settle within days.",
+          ],
           goodFor: ["Lips and jawline", "Tear troughs", "Refining the nasal line"],
           facts: [
             { label: "Brands", value: "Stylage, Restylane" },
@@ -271,7 +361,17 @@ export const en: Translations = {
         brands: [],
         details: {
           overview:
-            "Fine injections of hydrating substances deep in the skin to improve its moisture, elasticity and natural radiance.",
+            "Skin boosters are tiny injections of a very fluid, hyaluronic-acid-type gel placed within the skin itself, not under it. They don't change your shape. Instead they give the skin deep hydration, so it looks plumper, smoother and fresher, like a long drink of water from the inside.",
+          howItWorks: [
+            "Many tiny drops are placed just beneath the surface of the skin, usually after numbing cream.",
+            "The gel holds water and keeps the skin moisturised from within.",
+            "A short series of sessions builds the effect, followed by occasional maintenance.",
+          ],
+          goodToKnow: [
+            "The tiny bumps from the injections usually settle within a day or two.",
+            "You won't look different, just fresher. This is a \"glow\" treatment, not a filler.",
+            "It works well alongside other treatments and good sun protection.",
+          ],
           goodFor: ["Dry or tired skin", "A lack of glow", "Fine superficial lines"],
           facts: [
             { label: "Treatment course", value: "Usually a few sessions at set intervals" },
@@ -286,7 +386,17 @@ export const en: Translations = {
         brands: [],
         details: {
           overview:
-            "Substances that encourage the skin to produce its own collagen, gradually improving skin structure and firmness over time.",
+            "Bio-stimulators are materials that give your skin a gentle push to make more of its own collagen, the protein that keeps skin firm and supple. Instead of adding volume right away, they work slowly, building quality and firmness over the weeks after treatment.",
+          howItWorks: [
+            "The product is placed in or under the skin, in the area we want to strengthen.",
+            "Over the following weeks, your skin responds by producing new collagen.",
+            "Results appear gradually, so the change looks natural.",
+          ],
+          goodToKnow: [
+            "Patience is needed. The full effect can take a few months and often needs more than one session.",
+            "Aftercare steps, such as massage in some cases, will be explained for your specific treatment.",
+            "They usually last longer than fillers, but they aren't permanent and aren't right for everyone.",
+          ],
           goodFor: ["Reduced elasticity and firmness", "Mild skin laxity", "Improving skin structure over time"],
           facts: [
             { label: "Onset of results", value: "Gradual, over several weeks" },
@@ -301,7 +411,17 @@ export const en: Translations = {
         brands: [],
         details: {
           overview:
-            "A controlled medical peel of the skin's upper layers that renews the surface and improves texture, tone and clarity.",
+            "A medical peel is a carefully chosen solution applied to the skin that gently loosens and removes the dull top layer. As the skin renews, it can look smoother, more even in colour and brighter. Peels range from light ones to deeper ones, and we choose the strength to suit your skin.",
+          howItWorks: [
+            "The skin is cleaned and the peel solution is applied for a set amount of time.",
+            "You may feel warmth or tingling while it works, and then it is neutralised or removed.",
+            "Over the next days the skin may flake or feel tight as new skin appears.",
+          ],
+          goodToKnow: [
+            "Sun protection is essential, because new skin is sensitive. We'll recommend a daily sunscreen.",
+            "Don't pick at flaking skin. Let it come off on its own.",
+            "Peels aren't suitable for everyone, for example if your skin is very sensitive or you have recently taken certain acne medicines. We check this first.",
+          ],
           goodFor: ["Uneven skin tone", "Rough texture", "Dull skin"],
           facts: [
             { label: "Session length", value: "About 30 minutes" },
@@ -314,8 +434,10 @@ export const en: Translations = {
   },
   details: {
     learnMore: "Learn more",
+    howItWorksTitle: "How it works",
     goodForTitle: "Who it's for",
     expectTitle: "What to expect",
+    goodToKnowTitle: "Good to know",
     brandsTitle: "Brands",
     note: "This information is general only and is not personal medical advice. Suitability for treatment is determined at an individual consultation.",
     bookCta: "Book a consultation on WhatsApp",
