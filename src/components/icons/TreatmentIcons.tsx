@@ -61,12 +61,35 @@ export const ExpressionLinesIcon = lineDrawing([
   "M13 15.4c2-1.5 4.7-.8 7 1.6",
 ]);
 
-export const UnderEyeIcon = lineDrawing([
-  "M3 10.5C6 6.3 9 5 12 5s6 1.3 9 5.5c-3 4.2-6 5.5-9 5.5s-6-1.3-9-5.5z",
-  "M14.4 10.5a2.4 2.4 0 1 1-4.8 0 2.4 2.4 0 0 1 4.8 0z",
-  "M7 19c3.2 2.2 6.8 2.2 10 0",
+export const CheekboneIcon = lineDrawing([
+  "M4 9.5c3.4.3 6.2 2.2 8.2 5.6",
+  "M12.2 15.1c2.6.5 5.2.1 7.8-1.3",
+  "M9.5 6.2c2.4-.8 5-.5 7.3.9",
 ]);
 
-export const NoseProfileIcon = lineDrawing([
-  "M9 3c.1 4 .8 7 2.4 9.6 1.1 1.8 2.7 3 4.6 3.6.3.7-.1 1.4-1 1.6-1.3.3-2.6.2-3.8-.3",
+export const NeckIcon = lineDrawing([
+  "M9 3.5v6.2c0 2.3-1.8 3.9-4.8 5",
+  "M15 3.5v6.2c0 2.3 1.8 3.9 4.8 5",
+  "M4.2 14.7c2.2 3.2 4.7 4.8 7.8 4.8s5.6-1.6 7.8-4.8",
+]);
+
+export const PeelIcon = lineDrawing([
+  "M4 8c2.7-1.9 5.3-1.9 8 0s5.3 1.9 8 0",
+  "M4 12.5c2.7-1.9 5.3-1.9 8 0s5.3 1.9 8 0",
+  "M4 17c2.7-1.9 5.3-1.9 8 0s5.3 1.9 8 0",
+]);
+
+export const PigmentationIcon = lineDrawing([
+  "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z",
+  "M9 9.5h.01",
+  "M14.5 8.5h.01",
+  "M12 13h.01",
+  "M16 13.5h.01",
+  "M8.5 15h.01",
+  "M13.5 16.5h.01",
+]);
+
+export const SweatIcon = lineDrawing([
+  "M8 4.5c-1.6 2.3-2.8 3.8-2.8 5.4a2.8 2.8 0 0 0 5.6 0C10.8 8.3 9.6 6.8 8 4.5z",
+  "M16 11.5c-1.3 1.8-2.2 3-2.2 4.2a2.2 2.2 0 0 0 4.4 0c0-1.2-.9-2.4-2.2-4.2z",
 ]);

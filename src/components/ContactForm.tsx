@@ -35,7 +35,7 @@ export function ContactForm() {
     window.open(getWhatsAppLink(lines.join("\n")), "_blank", "noopener,noreferrer");
   }
 
-  const options = [...t.treatments.items.map((item) => item.title), ...t.materials.items.map((item) => item.title)];
+  const options = t.treatments.items.map((item) => item.title);
 
   return (
     <form onSubmit={handleSubmit} className="glass-card rounded-2xl p-8 text-start">

@@ -10,7 +10,7 @@ import { BrandMark, LOGO_MARK } from "./BrandMark";
 export function Header() {
   const { t, lang, otherLang } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
-  const brand = lang === "he" ? "ד״ר מרווה" : "Dr. Marva";
+  const brand = t.brand.full;
   const linkClassName = "text-sm font-medium text-navy/80 transition-colors hover:text-sage-ink";
   const mobileLinkClassName = `${linkClassName} flex min-h-11 w-full items-center`;
 
@@ -19,7 +19,10 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         <Link href={`/${lang}/`} prefetch={false} className="flex shrink-0 items-center gap-3">
           <BrandMark {...LOGO_MARK} className="h-14 sm:h-16" />
-          <span className="font-serif text-lg font-semibold tracking-tight text-navy">{brand}</span>
+          <span className="font-serif text-base font-semibold tracking-tight text-navy sm:text-lg">
+            <span className="sm:hidden">{t.brand.short}</span>
+            <span className="hidden sm:inline">{brand}</span>
+          </span>
         </Link>
 
         <nav aria-label={t.a11y.mainNavLabel} className="hidden items-center gap-6 lg:flex xl:gap-8">

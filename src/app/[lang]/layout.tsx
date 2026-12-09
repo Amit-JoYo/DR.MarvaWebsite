@@ -43,7 +43,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: RouteParams): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  const { meta } = translations[lang];
+  const { meta, brand } = translations[lang];
 
   return {
     title: meta.title,
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
       title: meta.title,
       description: meta.description,
       url: pageUrl(lang),
-      siteName: lang === "he" ? "ד״ר מרווה" : "Dr. Marva",
+      siteName: brand.full,
       locale: meta.locale,
       images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: meta.title }],
     },
@@ -71,7 +71,7 @@ export default async function RootLayout({ children, params }: RouteParams & { c
   if (!isLang(lang)) notFound();
 
   const t = translations[lang];
-  const brand = lang === "he" ? "ד״ר מרווה" : "Dr. Marva";
+  const brand = t.brand.full;
 
   // Address and license number are still placeholders, so they are intentionally left out.
   const structuredData = {

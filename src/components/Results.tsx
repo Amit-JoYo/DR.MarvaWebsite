@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { Pause, Play } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
+import { RESULTS_WITH_PHOTOS } from "@/lib/photos";
 import type { ResultCard } from "@/lib/types";
 import { BeforeAfterImage, resultImagePaths } from "./BeforeAfterImage";
 import { MediaImage } from "./MediaImage";
@@ -23,7 +24,7 @@ function motionDisabled() {
 
 export function Results() {
   const { t } = useLanguage();
-  const items = t.results.items;
+  const items = t.results.items.filter((item) => RESULTS_WITH_PHOTOS.includes(item.id));
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const [loop, setLoop] = useState({ active: false, setWidth: 0 });
@@ -144,6 +145,8 @@ export function Results() {
   // Second copy makes the loop seamless; it is hidden from assistive tech and focus.
   const cards = loop.active ? [...items, ...items] : items;
   const viewerPaths = selected ? resultImagePaths(selected.id) : null;
+
+  if (items.length === 0) return null;
 
   return (
     <section id="results" className="scroll-mt-24 border-t border-hairline">

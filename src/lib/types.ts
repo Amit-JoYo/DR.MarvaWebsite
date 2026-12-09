@@ -27,9 +27,21 @@ export interface DetailInfo {
 }
 
 export interface TreatmentCard {
-  icon: "prp" | "lips" | "jawline" | "texture" | "lines" | "tearTroughs" | "rhinoplasty";
+  icon:
+    | "botulinum"
+    | "cheekbones"
+    | "lips"
+    | "jawline"
+    | "neck"
+    | "texture"
+    | "peel"
+    | "pigmentation"
+    | "hyperhidrosis"
+    | "prp";
   title: string;
   description: string;
+  /** Short values for the at-a-glance strip on the card; the long versions live in details.facts. */
+  quick: { session: string; downtime: string; results: string };
   details: DetailInfo;
 }
 
@@ -60,6 +72,10 @@ export interface AccessibilitySection {
 
 export interface Translations {
   dir: Dir;
+  brand: {
+    full: string;
+    short: string;
+  };
   meta: {
     title: string;
     description: string;
@@ -104,6 +120,25 @@ export interface Translations {
     signature: string;
     cta: string;
     secondaryCta: string;
+    note: string;
+    byline: string;
+  };
+  clinic: {
+    heading: string;
+    subtext: string;
+    enlargeLabel: string;
+    items: { id: string; label: string; alt: string }[];
+  };
+  about: {
+    heading: string;
+    story: string[];
+    credentialsTitle: string;
+    credentials: { title: string; detail: string }[];
+    brandsTitle: string;
+    brandsText: string;
+    placesTitle: string;
+    places: string[];
+    placesNote: string;
   };
   visit: {
     heading: string;
@@ -129,6 +164,7 @@ export interface Translations {
   treatments: {
     heading: string;
     subtext: string;
+    quickLabels: { session: string; downtime: string; results: string };
     items: TreatmentCard[];
   };
   materials: {

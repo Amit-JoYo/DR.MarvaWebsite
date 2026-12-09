@@ -114,12 +114,14 @@ interface InfoCardProps {
   title: string;
   description: string;
   brands?: string[];
+  /** At-a-glance rows (label and short value) shown above the "learn more" link. */
+  quick?: { label: string; value: string }[];
   onOpen: () => void;
   className?: string;
 }
 
 /** A glass card that opens its detail panel. */
-export function InfoCard({ icon, title, description, brands = [], onOpen, className = "" }: InfoCardProps) {
+export function InfoCard({ icon, title, description, brands = [], quick = [], onOpen, className = "" }: InfoCardProps) {
   const { t } = useLanguage();
 
   return (
@@ -140,6 +142,16 @@ export function InfoCard({ icon, title, description, brands = [], onOpen, classN
               className="rounded-full border border-hairline bg-mist px-3 py-1 text-xs font-medium text-sage-ink"
             >
               {brand}
+            </span>
+          ))}
+        </span>
+      )}
+      {quick.length > 0 && (
+        <span className="mt-4 grid gap-1 border-t border-hairline pt-3 text-xs">
+          {quick.map((row) => (
+            <span key={row.label} className="flex items-baseline justify-between gap-3">
+              <span className="shrink-0 text-muted">{row.label}</span>
+              <span className="text-end font-medium text-navy">{row.value}</span>
             </span>
           ))}
         </span>

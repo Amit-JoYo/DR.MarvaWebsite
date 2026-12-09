@@ -11,7 +11,7 @@ const COPYRIGHT_YEAR = 2026;
 export function Footer() {
   const { t, lang } = useLanguage();
   const footer = t.footer;
-  const brand = lang === "he" ? "ד״ר מרווה" : "Dr. Marva";
+  const brand = t.brand.full;
 
   return (
     <footer className="border-t border-hairline bg-sage-wash/80">

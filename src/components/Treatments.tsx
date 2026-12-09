@@ -5,25 +5,31 @@ import { useLanguage } from "@/lib/language-context";
 import type { TreatmentCard } from "@/lib/types";
 import { DetailDialog, InfoCard } from "./DetailDialog";
 import {
+  CheekboneIcon,
   ExpressionLinesIcon,
   JawlineIcon,
   LipsIcon,
-  NoseProfileIcon,
+  NeckIcon,
+  PeelIcon,
+  PigmentationIcon,
   PlasmaIcon,
   SkinRadianceIcon,
-  UnderEyeIcon,
+  SweatIcon,
   type IconComponent,
 } from "./icons/TreatmentIcons";
 
 // Single-line anatomical drawings of each treated area (no faces or emoji-like glyphs).
 const treatmentIcons: Record<TreatmentCard["icon"], IconComponent> = {
-  prp: PlasmaIcon,
+  botulinum: ExpressionLinesIcon,
+  cheekbones: CheekboneIcon,
   lips: LipsIcon,
   jawline: JawlineIcon,
+  neck: NeckIcon,
   texture: SkinRadianceIcon,
-  lines: ExpressionLinesIcon,
-  tearTroughs: UnderEyeIcon,
-  rhinoplasty: NoseProfileIcon,
+  peel: PeelIcon,
+  pigmentation: PigmentationIcon,
+  hyperhidrosis: SweatIcon,
+  prp: PlasmaIcon,
 };
 
 export function Treatments() {
@@ -47,6 +53,11 @@ export function Treatments() {
               icon={treatmentIcons[item.icon]}
               title={item.title}
               description={item.description}
+              quick={[
+                { label: t.treatments.quickLabels.session, value: item.quick.session },
+                { label: t.treatments.quickLabels.downtime, value: item.quick.downtime },
+                { label: t.treatments.quickLabels.results, value: item.quick.results },
+              ]}
               onOpen={() => setSelected(item)}
             />
           ))}

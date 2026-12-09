@@ -2,17 +2,16 @@ import type { Translations } from "./types";
 
 export const en: Translations = {
   dir: "ltr",
+  brand: { full: "Dr. Marva Revivo", short: "Dr. Marva" },
   meta: {
-    title: "Dr. Marva | Aesthetic Medicine with a Natural Approach",
+    title: "Dr. Marva Revivo | Aesthetic Medicine with a Natural Approach",
     description:
-      "Dr. Marva aesthetic medicine clinic — facial balancing, PRP, hyaluronic acid and botulinum toxin treatments with a precise, understated clinical approach.",
+      "Dr. Marva Revivo aesthetic medicine — facial balancing, PRP, hyaluronic acid and botulinum toxin treatments with a precise, understated clinical approach. Hadera, Tel Aviv and Jerusalem, by appointment.",
     locale: "en_US",
   },
   nav: [
     { href: "#about", label: "About" },
-    { href: "#results", label: "Results" },
     { href: "#treatments", label: "Treatments" },
-    { href: "#materials", label: "Materials" },
     { href: "#faq", label: "FAQ" },
     { href: "#contact", label: "Contact" },
   ],
@@ -42,7 +41,7 @@ export const en: Translations = {
   },
   stickyBar: {
     label: "Quick contact",
-    whatsapp: "WhatsApp",
+    whatsapp: "Book a consultation",
     call: "Call",
   },
   hero: {
@@ -54,10 +53,53 @@ export const en: Translations = {
       "I choose restraint: measured quantities, approved materials only, and a result that still looks like you — refreshed, balanced and well maintained.",
       "The goal is never to change your face, but to preserve its natural expression and nurture the health of your skin over time.",
     ],
-    portraitAlt: "Dr. Marva — Licensed Physician in Aesthetic Medicine",
-    signature: "Dr. Marva",
+    portraitAlt: "Dr. Marva Revivo, physician in aesthetic medicine",
+    signature: "Dr. Marva Revivo",
     cta: "Book a consultation",
     secondaryCta: "See results",
+    note: "A natural look and a gentle touch. If people can see that you've had something done, it wasn't done right.",
+    byline: "Dr. Marva Revivo · MD, Tel Aviv University",
+  },
+  clinic: {
+    heading: "In the clinic",
+    subtext:
+      "Real treatments, photographed with the patients' written consent. These show the work in progress, not results. Results are shown above.",
+    enlargeLabel: "Enlarge photo",
+    items: [
+      { id: "lips", label: "Lips", alt: "Lip treatment in progress" },
+      { id: "jawline", label: "Jawline", alt: "Jawline treatment in progress" },
+      { id: "chin", label: "Chin", alt: "Chin treatment in progress" },
+      { id: "cheekbones", label: "Cheekbones", alt: "Cheekbone treatment in progress" },
+      { id: "neck", label: "Neck & Décolleté", alt: "Neck and décolleté treatment in progress" },
+      { id: "prp", label: "PRP for hair", alt: "PRP treatment for hair in progress" },
+    ],
+  },
+  about: {
+    heading: "About Dr. Marva",
+    story: [
+      "I chose aesthetic medicine to make a sense of wholeness and self-confidence available to everyone.",
+      "My focus is a natural look and a gentle touch, so that you leave looking like the best version of yourself.",
+    ],
+    credentialsTitle: "Training and background",
+    credentials: [
+      {
+        title: "Medical degree (MD)",
+        detail: "Sackler Faculty of Medicine, Tel Aviv University, four-year program",
+      },
+      {
+        title: "Bachelor's degree in Psychology",
+        detail: "University of Haifa",
+      },
+      {
+        title: "Surgery residency",
+        detail: "Currently a resident in surgery at Hadassah Ein Kerem Medical Center, Jerusalem",
+      },
+    ],
+    brandsTitle: "Approved brands",
+    brandsText: "Trained in, and works with, the brands listed on this site: Dysport, Xeomin, Stylage and Restylane.",
+    placesTitle: "Where I see patients",
+    places: ["Hadera", "Tel Aviv", "Jerusalem"],
+    placesNote: "By prior appointment only.",
   },
   visit: {
     heading: "Your first visit",
@@ -136,7 +178,7 @@ export const en: Translations = {
     heading: "Clinical Results",
     subtext:
       "Every tissue responds differently. Each plan is tailored to age, facial structure and skin quality, and the images represent a possible range of outcomes — not a guarantee of an identical result.",
-    compareHint: "Hover over an image to pause the motion and see the result, or click to enlarge.",
+    compareHint: "Hover over an image to see the result, or click to enlarge.",
     beforeLabel: "Before",
     afterLabel: "After",
     enlargeLabel: "Enlarge image",
@@ -145,9 +187,9 @@ export const en: Translations = {
     items: [
       {
         id: "jawline",
-        imageAlt: "Jawline and chin contouring result",
-        badge: "Jawline & Chin",
-        title: "Jawline & Chin Contouring",
+        imageAlt: "Jawline treatment result",
+        badge: "Jawline",
+        title: "Jawline",
         description: "Refining the lower facial contour for a balanced, defined profile.",
       },
       {
@@ -166,30 +208,16 @@ export const en: Translations = {
       },
       {
         id: "prp",
-        imageAlt: "PRP skin and hair regeneration result",
-        badge: "PRP Regeneration",
-        title: "Skin & Hair Regeneration",
-        description: "Stimulating the body's own regenerative processes to improve skin texture and hair density.",
-      },
-      {
-        id: "tear-troughs",
-        imageAlt: "Tear trough treatment result",
-        badge: "Tear Troughs",
-        title: "Refreshed Under-Eyes",
-        description: "Gentle filling of the tear troughs to soften a tired or hollow appearance.",
-      },
-      {
-        id: "rhinoplasty",
-        imageAlt: "Non-surgical rhinoplasty result",
-        badge: "Nose Contouring",
-        title: "Non-Surgical Rhinoplasty",
-        description: "Refining the nasal line and profile with precise filler placement, without surgery.",
+        imageAlt: "PRP hair treatment result",
+        badge: "PRP for Hair",
+        title: "Hair Loss Prevention & Regrowth",
+        description: "Using the body's own growth factors to slow hair loss and improve hair density.",
       },
       {
         id: "skin-texture",
         imageAlt: "Skin texture improvement result",
         badge: "Skin Texture",
-        title: "Skin Texture Improvement",
+        title: "Skin Texture & Wrinkle Improvement",
         description: "More even, supple and radiant skin through personalized medical treatments.",
       },
     ],
@@ -197,36 +225,65 @@ export const en: Translations = {
   treatments: {
     heading: "Treatments",
     subtext: "Every treatment is built on a clinical indication and tailored to you. Select a treatment for more details.",
+    quickLabels: { session: "Session", downtime: "Downtime", results: "Results" },
     items: [
       {
-        icon: "prp",
-        title: "PRP for Face & Hair",
-        description: "Platelet-rich plasma from your own blood to stimulate skin and hair regeneration.",
+        icon: "botulinum",
+        title: "Botulinum Treatments",
+        description: "Softens expression lines on the forehead, between the brows and around the eyes.",
+        quick: { session: "15–20 min", downtime: "None", results: "3–4 months" },
         details: {
           overview:
-            "PRP uses your own blood to help your skin and hair renew themselves. A small blood sample is taken and spun to concentrate the part that is rich in natural healing and growth factors, and that is then placed back into the skin or scalp. Because it comes from you, it is a gentle, natural approach.",
+            "A very small amount of botulinum toxin (the same type of treatment many people know as \"Botox\") is placed in specific muscles so they move a little less. When those muscles relax, the lines they cause soften and new lines form more slowly. You can still smile and show expression.",
           howItWorks: [
-            "A small blood sample is taken, just like a routine blood test.",
-            "The sample is spun in a machine to separate the golden, platelet-rich plasma.",
-            "The plasma is placed into the skin or scalp with very fine needles, usually after numbing cream.",
+            "We watch how your face moves when you frown, raise your brows and smile.",
+            "A few tiny injections are placed with a very fine needle in the chosen spots.",
+            "Most people are done in about 15 minutes, usually without needing numbing.",
           ],
           goodToKnow: [
-            "It works gradually. Skin and hair usually look better over a few weeks to a few months, not overnight.",
-            "Most people go straight back to daily life, though the skin can look red or slightly bumpy for a day or two.",
-            "It isn't right for everyone, for example with certain blood conditions or an active infection, so we check this at your consultation.",
+            "It takes a few days to start working and up to about two weeks to reach its full effect.",
+            "For the first few hours, avoid rubbing the area, and skip intense exercise for the rest of the day.",
+            "It isn't suitable during pregnancy or breastfeeding, or with certain muscle conditions.",
           ],
-          goodFor: ["Tired or dull-looking skin", "Uneven skin texture", "Thinning or weakened hair"],
+          goodFor: ["Forehead lines", "Lines between the brows", "Crow's feet around the eyes"],
           facts: [
-            { label: "Session length", value: "About 45 to 60 minutes" },
-            { label: "Recovery", value: "Mild redness that usually fades within a few days" },
-            { label: "Treatment course", value: "Usually a series of sessions, based on individual assessment" },
+            { label: "Session length", value: "About 15 to 20 minutes" },
+            { label: "Recovery", value: "No significant downtime; small marks at the injection points fade quickly" },
+            { label: "Duration of results", value: "Appear gradually within about a week and usually last around 3 to 4 months" },
+          ],
+        },
+      },
+      {
+        icon: "cheekbones",
+        title: "Cheekbones",
+        description: "Restoring support and gentle definition to the middle of the face.",
+        quick: { session: "30–45 min", downtime: "A few days", results: "About a year or more" },
+        details: {
+          overview:
+            "The cheekbones give the face its lift and structure. Over time the cheeks can lose volume, and the face can look flatter or more tired. A small amount of hyaluronic acid filler is placed to restore support and lift gently, so the whole face looks fresher and not simply \"filled\".",
+          howItWorks: [
+            "We look at your face from the front and from the side to see where a little support would help.",
+            "Filler is placed in small, precise amounts with a fine needle or a thin, blunt-tipped tube (a cannula).",
+            "We check the result together and adjust before finishing.",
+          ],
+          goodToKnow: [
+            "Because the cheeks support the face above and below, a small change here can make the whole face look more rested.",
+            "Swelling settles within a few days, and the final look is clearest after about two weeks.",
+            "Too much filler looks unnatural, so we go slowly. You can always add a little more later.",
+          ],
+          goodFor: ["Flat or hollow cheeks", "A tired or drooping mid-face", "Loss of facial contour with age"],
+          facts: [
+            { label: "Session length", value: "About 30 to 45 minutes" },
+            { label: "Recovery", value: "Mild swelling or tenderness for a few days" },
+            { label: "Duration of results", value: "Usually about a year or more, depending on the material and the person" },
           ],
         },
       },
       {
         icon: "lips",
-        title: "Lip Filling & Sculpting",
-        description: "Subtle lip definition and enhancement that maintains a natural look.",
+        title: "Lips",
+        description: "Subtle shape, softness and definition that still looks like you.",
+        quick: { session: "30–45 min", downtime: "A few days", results: "Several months" },
         details: {
           overview:
             "A small amount of hyaluronic acid, a soft gel made from a substance your body already produces, is placed in the lips to add softness, shape or definition. The goal is lips that look like yours, only a little fuller or more balanced, never obviously \"done\".",
@@ -250,8 +307,9 @@ export const en: Translations = {
       },
       {
         icon: "jawline",
-        title: "Jawline & Chin Contouring",
-        description: "Refining and balancing the lower facial contour.",
+        title: "Jawline",
+        description: "Defining and balancing the lower face, including the chin.",
+        quick: { session: "30–60 min", downtime: "A few days", results: "Months to a year or more" },
         details: {
           overview:
             "Small amounts of filler are placed along the jaw and chin to make the lower face look more defined and balanced, from the front and from the side. The aim is to work with your own bone structure, not to change who you are.",
@@ -274,14 +332,41 @@ export const en: Translations = {
         },
       },
       {
-        icon: "texture",
-        title: "Skin Texture Improvement",
-        description: "Treatments to improve skin uniformity, elasticity and overall quality.",
+        icon: "neck",
+        title: "Neck & Décolleté",
+        description: "Refreshing the thin, delicate skin of the neck and chest.",
+        quick: { session: "30–45 min", downtime: "1–2 days", results: "Builds over a few sessions" },
         details: {
           overview:
-            "This is about making your skin smoother, more even and fresher-looking. Depending on your skin, we may combine gentle treatments such as skin boosters, peels or PRP into a plan made for you, rather than offering one treatment for everyone.",
+            "The skin of the neck and chest is thin, and it shows age and sun early, with fine lines, a crepey texture and a dull look. Fine injections place hydrating or collagen-stimulating products into the skin to improve how smooth and healthy it looks. We choose the product to suit your skin.",
           howItWorks: [
-            "We look closely at your skin: texture, tone, dryness, pores and sensitivity.",
+            "We look at your skin and decide which areas and which product suit you best.",
+            "Numbing cream is applied, then many small injections are placed across the area.",
+            "You get simple aftercare and sun-protection advice, and we plan any follow-up sessions.",
+          ],
+          goodToKnow: [
+            "The change is gradual, and a short series of sessions usually gives the best result.",
+            "Small bumps or marks from the injections usually fade within a day or two.",
+            "Deep neck bands or loose skin may need a different approach, and we'll tell you honestly what to expect.",
+          ],
+          goodFor: ["Fine lines and a crepey look on the neck", "Dull or dry skin on the chest", "Skin that has lost firmness"],
+          facts: [
+            { label: "Session length", value: "About 30 to 45 minutes" },
+            { label: "Recovery", value: "Small marks that usually fade within a day or two" },
+            { label: "Treatment course", value: "Usually a few sessions at set intervals" },
+          ],
+        },
+      },
+      {
+        icon: "texture",
+        title: "Skin Texture & Wrinkle Improvement",
+        description: "Smoother, more even, fresher-looking skin, and softer fine lines.",
+        quick: { session: "30–45 min", downtime: "Mild and short", results: "Gradual, over sessions" },
+        details: {
+          overview:
+            "This is about making your skin smoother, more even and fresher-looking, and softening fine lines and wrinkles. Depending on your skin, we may combine gentle treatments such as skin boosters, peels or PRP into a plan made for you, rather than offering one treatment for everyone.",
+          howItWorks: [
+            "We look closely at your skin: texture, tone, dryness, lines, pores and sensitivity.",
             "We build a plan with one or a few treatments, spread over several weeks.",
             "Between visits you get simple skin-care and sun-protection advice to help the results last.",
           ],
@@ -290,7 +375,7 @@ export const en: Translations = {
             "Sun protection matters a lot, both during and after treatment.",
             "Some treatments cause a few days of redness or peeling, so we plan them around events in your calendar.",
           ],
-          goodFor: ["Uneven skin texture", "Dull or less elastic skin", "Visible pores"],
+          goodFor: ["Fine lines and wrinkles", "Uneven skin texture", "Dull or less elastic skin"],
           facts: [
             { label: "Session length", value: "About 30 to 45 minutes" },
             { label: "Recovery", value: "Depends on the treatment; usually mild, short-lived redness" },
@@ -299,77 +384,106 @@ export const en: Translations = {
         },
       },
       {
-        icon: "lines",
-        title: "Expression Lines",
-        description: "Treating the forehead, glabella and crow's feet.",
+        icon: "peel",
+        title: "Medical Peel",
+        description: "Medical-grade skin renewal for smoother, brighter, more even skin.",
+        quick: { session: "About 30 min", downtime: "A few days of peeling", results: "Smoother skin as it renews" },
         details: {
           overview:
-            "A very small amount of botulinum toxin (the same type of treatment many people know as \"Botox\") is placed in specific muscles so they move a little less. When those muscles relax, the lines they cause soften and new lines form more slowly. You can still smile and show expression.",
+            "A medical peel is a carefully chosen solution applied to the skin that gently loosens and removes the dull top layer. As the skin renews, it can look smoother, more even in colour and brighter. Peels range from light ones to deeper ones, and we choose the strength to suit your skin.",
           howItWorks: [
-            "We watch how your face moves when you frown, raise your brows and smile.",
-            "A few tiny injections are placed with a very fine needle in the chosen spots.",
-            "Most people are done in about 15 minutes, usually without needing numbing.",
+            "The skin is cleaned and the peel solution is applied for a set amount of time.",
+            "You may feel warmth or tingling while it works, and then it is neutralised or removed.",
+            "Over the next days the skin may flake or feel tight as new skin appears.",
           ],
           goodToKnow: [
-            "It takes a few days to start working and up to about two weeks to reach its full effect.",
-            "For the first few hours, avoid rubbing the area, and skip intense exercise for the rest of the day.",
-            "It isn't suitable during pregnancy or breastfeeding, or with certain muscle conditions.",
+            "Sun protection is essential, because new skin is sensitive. We'll recommend a daily sunscreen.",
+            "Don't pick at flaking skin. Let it come off on its own.",
+            "Peels aren't suitable for everyone, for example if your skin is very sensitive or you have recently taken certain acne medicines. We check this first.",
           ],
-          goodFor: ["Forehead lines", "Lines between the brows", "Crow's feet around the eyes"],
-          facts: [
-            { label: "Session length", value: "About 15 to 20 minutes" },
-            { label: "Recovery", value: "No significant downtime; small marks at the injection points fade quickly" },
-            { label: "Duration of results", value: "Appear gradually within about a week and usually last around 3 to 4 months" },
-          ],
-        },
-      },
-      {
-        icon: "tearTroughs",
-        title: "Tear Troughs",
-        description: "Gentle under-eye filling to reduce a tired or hollow appearance.",
-        details: {
-          overview:
-            "The tear trough is the hollow, sometimes shadowed line under the eyes that can make you look tired even when you feel fine. A small amount of soft hyaluronic acid filler is placed to smooth the hollow and soften the shadow. It is a delicate area, so it is done carefully, and only if it suits you.",
-          howItWorks: [
-            "We examine the area at rest and in different light, because not every dark circle is caused by a hollow.",
-            "A very soft filler is placed in tiny amounts, with a fine needle or a thin, blunt-tipped tube (a cannula).",
-            "We check the result together before you leave.",
-          ],
-          goodToKnow: [
-            "Dark circles caused by pigment or thin skin may not improve with filler. We'll tell you honestly if another treatment is better.",
-            "Swelling can take a little longer to settle here, so it's best not to book this right before an important event.",
-            "Only a careful, small amount is used, to keep the area looking natural and not puffy.",
-          ],
-          goodFor: ["A tired look under the eyes", "A hollow beneath the eye", "Dark shadowing caused by lost volume"],
+          goodFor: ["Uneven skin tone", "Rough texture", "Dull skin"],
           facts: [
             { label: "Session length", value: "About 30 minutes" },
-            { label: "Recovery", value: "Mild swelling or bruising possible for a few days" },
-            { label: "Duration of results", value: "Usually about a year, depending on anatomy and the material" },
+            { label: "Recovery", value: "Peeling or redness for a few days, depending on peel depth" },
+            { label: "Sun protection", value: "Careful sun protection is required during recovery" },
           ],
         },
       },
       {
-        icon: "rhinoplasty",
-        title: "Non-Surgical Rhinoplasty",
-        description: "Refining nasal contours with precise filler placement, without surgery.",
+        icon: "pigmentation",
+        title: "Pigmentation",
+        description: "Evening out dark spots and uneven skin tone.",
+        quick: { session: "30–45 min", downtime: "A few days of redness", results: "A series, plus home care" },
         details: {
           overview:
-            "Without surgery, small amounts of filler are placed along the nose to smooth a small bump, lift a drooping tip or even out the profile. It is done in a short appointment, with no lengthy recovery. It is meant for subtle adjustments, not for making the nose smaller overall.",
+            "Pigmentation means patches or spots of darker skin, caused by sun, hormones, past acne or skin irritation. Different kinds of pigment need different treatment, so we first look at which kind you have and then choose a plan. It can include medical peels, treatments that improve the skin, and daily sun protection.",
           howItWorks: [
-            "We look at your nose from the front, the side and below, and talk honestly about what can and can't be changed.",
-            "Numbing cream is applied, then the filler is placed in tiny amounts in precise spots.",
-            "We check the shape together and refine it before finishing.",
+            "We examine your skin and ask about its history and any medicines you take.",
+            "We build a plan for the type of pigment you have, usually as a series of treatments.",
+            "You get a home-care routine, including sun protection, to help the results last.",
           ],
           goodToKnow: [
-            "Filler adds volume, so it can't make a nose smaller. It works by making the nose look straighter or more balanced.",
-            "The nose has delicate blood vessels, so this treatment should only be done by an experienced doctor, with great care.",
-            "The results are temporary and fade gradually, so you can see how you like it before considering anything bigger.",
+            "Daily sun protection is the most important part. Without it, pigmentation tends to come back.",
+            "Some types, such as melasma, are persistent and may need ongoing care rather than a one-time fix.",
+            "Some treatments are not suitable in summer or on tanned skin, so timing matters.",
           ],
-          goodFor: ["Mild asymmetry", "A slight bump on the nasal bridge", "A low nasal tip"],
+          goodFor: ["Sun spots or age spots", "Dark marks left after acne", "Uneven skin tone"],
           facts: [
             { label: "Session length", value: "About 30 to 45 minutes" },
-            { label: "Recovery", value: "Mild swelling for a few days" },
-            { label: "Duration of results", value: "Usually several months up to a year, depending on the material" },
+            { label: "Recovery", value: "Depends on the treatment; redness or flaking for a few days is common" },
+            { label: "Treatment course", value: "Usually a series of sessions, with care at home in between" },
+          ],
+        },
+      },
+      {
+        icon: "hyperhidrosis",
+        title: "Hyperhidrosis (Excessive Sweating)",
+        description: "Reducing heavy sweating with botulinum toxin.",
+        quick: { session: "20–30 min", downtime: "None", results: "Several months" },
+        details: {
+          overview:
+            "Hyperhidrosis means sweating much more than the body needs for cooling, which can affect clothes, confidence and daily life. Tiny injections of botulinum toxin into the skin of the area, most often the underarms, block the signal that tells the sweat glands to work, so sweating drops noticeably.",
+          howItWorks: [
+            "We confirm the area to treat and mark where you sweat the most.",
+            "Many tiny injections are placed just under the skin across the area, usually after numbing cream.",
+            "Sweating starts to drop within a few days and settles over about two weeks.",
+          ],
+          goodToKnow: [
+            "The effect lasts for several months, and the treatment can be repeated when it fades.",
+            "Treating the palms can be more uncomfortable, and we go gently and talk it through with you first.",
+            "It isn't suitable during pregnancy or breastfeeding, or with certain muscle conditions.",
+          ],
+          goodFor: ["Heavy underarm sweating", "Sweat marks that affect your clothes", "Sweating that regular products don't control"],
+          facts: [
+            { label: "Session length", value: "About 20 to 30 minutes" },
+            { label: "Recovery", value: "No significant downtime; small marks fade quickly" },
+            { label: "Duration of results", value: "Usually several months, often around 4 to 6 or more" },
+          ],
+        },
+      },
+      {
+        icon: "prp",
+        title: "PRP – Hair Loss Prevention & Hair Growth Stimulation",
+        description: "Your own plasma, to slow hair loss and encourage regrowth.",
+        quick: { session: "45–60 min", downtime: "A day or two", results: "A series, then upkeep" },
+        details: {
+          overview:
+            "PRP uses your own blood to help your hair follicles work better. A small blood sample is taken and spun to concentrate the part that is rich in natural growth factors, and that is then placed into the scalp. Because it comes from you, it is a gentle, natural approach to slowing hair loss and encouraging growth.",
+          howItWorks: [
+            "A small blood sample is taken, just like a routine blood test.",
+            "The sample is spun in a machine to separate the golden, platelet-rich plasma.",
+            "The plasma is placed into the scalp with very fine needles, usually after numbing cream.",
+          ],
+          goodToKnow: [
+            "Hair grows slowly, so it usually takes a series of sessions and a few months before you see a change.",
+            "It works best early, while the follicles are still active. It can't bring back hair in areas that are completely bald.",
+            "It isn't right for everyone, for example with certain blood conditions or an infection of the scalp, so we check this at your consultation.",
+          ],
+          goodFor: ["Thinning hair", "Hair loss that is just starting", "Weak or fine hair"],
+          facts: [
+            { label: "Session length", value: "About 45 to 60 minutes" },
+            { label: "Recovery", value: "Mild tenderness or redness for a day or two" },
+            { label: "Treatment course", value: "Usually a series of sessions, then maintenance, based on individual assessment" },
           ],
         },
       },
@@ -412,18 +526,18 @@ export const en: Translations = {
         brands: ["Stylage", "Restylane"],
         details: {
           overview:
-            "Hyaluronic acid is a clear gel made of a substance your body naturally produces. It holds water, which is why it adds volume and softness. Fillers use a specially processed version that lasts for months, and it is used to shape the lips, jawline, under-eyes and nose.",
+            "Hyaluronic acid is a clear gel made of a substance your body naturally produces. It holds water, which is why it adds volume and softness. Fillers use a specially processed version that lasts for months, and it is used to shape the lips, cheekbones and jawline.",
           howItWorks: [
             "The gel is placed under the skin with a fine needle or a thin, blunt-tipped tube.",
             "It fills the area, supports the tissue and attracts water to keep it soft.",
             "Over the months your body slowly absorbs it, so the result is not permanent.",
           ],
           goodToKnow: [
-            "Stylage and Restylane are well-known brands, made in different firmness levels: softer gels for lips and under-eyes, firmer ones for the chin and jawline.",
+            "Stylage and Restylane are well-known brands, made in different firmness levels: softer gels for the lips, firmer ones for the cheekbones, chin and jawline.",
             "It can be dissolved with a special enzyme if needed, which makes it a forgiving option.",
             "Small bruises or swelling are common and usually settle within days.",
           ],
-          goodFor: ["Lips and jawline", "Tear troughs", "Refining the nasal line"],
+          goodFor: ["Lips", "Cheekbones", "Jawline and chin"],
           facts: [
             { label: "Brands", value: "Stylage, Restylane" },
             { label: "Duration of results", value: "From several months to a year or more, depending on the product and area" },
@@ -546,10 +660,10 @@ export const en: Translations = {
   },
   footer: {
     license: "Licensed Physician No. XXXXX",
-    hoursTitle: "Operating Hours",
-    hours: ["Sun-Thu: 09:00–19:00", "Fri: 09:00–13:00", "Sat: Closed"],
-    locationTitle: "Address",
-    location: "1 HaRofim St, Tel Aviv",
+    hoursTitle: "Appointments",
+    hours: ["By prior appointment only"],
+    locationTitle: "Where I see patients",
+    location: "Hadera · Tel Aviv · Jerusalem",
     disclaimerTitle: "Medical Disclaimer",
     disclaimer:
       "Information on this site is for general informational purposes only and does not constitute personal medical advice. Every aesthetic treatment is subject to examination and consultation with a licensed physician.",
@@ -560,7 +674,7 @@ export const en: Translations = {
     title: "Accessibility Statement",
     updated: "Last updated: [date]",
     intro:
-      "Dr. Marva places great importance on making this website accessible to everyone, including people with disabilities, and works to align it with the international accessibility guidelines (WCAG) and Israeli Standard 5568.",
+      "Dr. Marva Revivo places great importance on making this website accessible to everyone, including people with disabilities, and works to align it with the international accessibility guidelines (WCAG) and Israeli Standard 5568.",
     sections: [
       {
         title: "Accessibility features",

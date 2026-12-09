@@ -16,7 +16,7 @@ export function Hero() {
   const [portraitOpen, setPortraitOpen] = useState(false);
 
   return (
-    <section id="about" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-sage-wash/70 to-sage-soft/30">
+    <section id="hero" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-sage-wash/70 to-sage-soft/30">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 end-[-6rem] h-80 w-80 rounded-full bg-sage/20 blur-3xl"
@@ -29,6 +29,8 @@ export function Hero() {
           <h1 className="mt-6 font-serif text-4xl font-semibold leading-tight tracking-tight text-navy sm:text-5xl lg:text-6xl">
             {t.hero.headline}
           </h1>
+          <p className="mt-5 max-w-xl font-serif text-xl leading-snug text-sage-ink">{t.hero.note}</p>
+          <p className="mt-2 text-sm font-medium text-muted">{t.hero.byline}</p>
           <div className="mt-8 border-s-2 border-sage/50 ps-6">
             <p className="font-serif text-lg text-sage-ink">{t.hero.philosophyTitle}</p>
             <div className="mt-3 space-y-4">

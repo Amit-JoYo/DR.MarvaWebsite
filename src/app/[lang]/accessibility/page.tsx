@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: RouteParams): Promise<Metadat
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = translations[lang];
-  const brand = lang === "he" ? "ד״ר מרווה" : "Dr. Marva";
+  const brand = t.brand.full;
 
   return {
     title: `${t.accessibility.title} | ${brand}`,

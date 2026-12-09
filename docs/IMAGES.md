@@ -9,6 +9,7 @@ Drop real files at these exact paths and they activate automatically (no code ch
 | `/public/images/dr-marva-portrait.webp`    | Hero physician portrait                | `4:5`                |
 | `/public/images/result-{id}-before.webp`   | Results gallery — "before" photo       | Square / `4:3` (md+) |
 | `/public/images/result-{id}-after.webp`    | Results gallery — "after" photo        | Square / `4:3` (md+) |
+| `/public/images/clinic-{id}.webp`          | "In the clinic" gallery (treatment in progress, not results); ids: `lips`, `jawline`, `chin`, `cheekbones`, `neck`, `prp` | `3:4` |
 
 Current result ids: `jawline`, `lips`, `wrinkles`, `prp`, `tear-troughs`, `rhinoplasty`, `skin-texture` (e.g. `result-jawline-before.webp` and `result-jawline-after.webp`).
 
