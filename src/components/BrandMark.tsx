@@ -13,7 +13,7 @@ interface BrandMarkProps {
 
 /**
  * Paints a transparent logo in the current text colour (via a CSS mask), so it follows the palette,
- * the design panel and the accessibility high-contrast mode instead of staying a fixed navy.
+ * the accessibility high-contrast mode instead of staying a fixed navy.
  */
 export function BrandMark({ src, label, className = "", ratio }: BrandMarkProps) {
   const url = `url("${withBase(src)}")`;

@@ -52,7 +52,7 @@ export function Hero() {
               {t.hero.cta}
             </a>
             <a
-              href="#results"
+              href="#gallery"
               className="inline-flex min-h-12 items-center rounded-full border border-navy px-7 py-3 text-base font-medium text-navy transition-colors hover:border-sage-ink hover:text-sage-ink"
             >
               {t.hero.secondaryCta}
@@ -64,7 +64,7 @@ export function Hero() {
           <button
             type="button"
             onClick={() => setPortraitOpen(true)}
-            aria-label={`${t.results.enlargeLabel}: ${t.hero.portraitAlt}`}
+            aria-label={`${t.gallery.enlargeLabel}: ${t.hero.portraitAlt}`}
             className="group relative block w-full cursor-zoom-in rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-ink"
           >
             <ImagePlaceholder

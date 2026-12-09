@@ -4,8 +4,6 @@ import { Assistant, Frank_Ruhl_Libre, Source_Serif_4 } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AccessibilityMenu } from "@/components/AccessibilityMenu";
-import { DesignPanel } from "@/components/DesignPanel";
-import { DESIGN_PANEL_ENABLED } from "@/lib/design-settings";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { StickyContact } from "@/components/StickyContact";
@@ -112,7 +110,6 @@ export default async function RootLayout({ children, params }: RouteParams & { c
           <Footer />
           <StickyContact />
           <AccessibilityMenu />
-          {DESIGN_PANEL_ENABLED && <DesignPanel />}
         </LanguageProvider>
       </body>
     </html>

@@ -1,11 +1,10 @@
 import { About } from "@/components/About";
-import { ClinicGallery } from "@/components/ClinicGallery";
 import { Contact } from "@/components/Contact";
 import { Faq } from "@/components/Faq";
 import { FirstVisit } from "@/components/FirstVisit";
+import { Gallery } from "@/components/Gallery";
 import { Hero } from "@/components/Hero";
 import { Materials } from "@/components/Materials";
-import { Results } from "@/components/Results";
 import { Treatments } from "@/components/Treatments";
 
 export default function HomePage() {
@@ -13,10 +12,9 @@ export default function HomePage() {
     <main id="main" tabIndex={-1} className="flex-1 outline-none">
       <Hero />
       <About />
-      <Results />
+      <Gallery />
       <Treatments />
       <Materials />
-      <ClinicGallery />
       <FirstVisit />
       <Faq />
       <Contact />

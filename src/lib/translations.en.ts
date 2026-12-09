@@ -56,23 +56,9 @@ export const en: Translations = {
     portraitAlt: "Dr. Marva Revivo, physician in aesthetic medicine",
     signature: "Dr. Marva Revivo",
     cta: "Book a consultation",
-    secondaryCta: "See results",
+    secondaryCta: "See the gallery",
     note: "A natural look and a gentle touch. If people can see that you've had something done, it wasn't done right.",
     byline: "Dr. Marva Revivo · MD, Tel Aviv University",
-  },
-  clinic: {
-    heading: "In the clinic",
-    subtext:
-      "Real treatments, photographed with the patients' written consent. These show the work in progress, not results. Results are shown above.",
-    enlargeLabel: "Enlarge photo",
-    items: [
-      { id: "lips", label: "Lips", alt: "Lip treatment in progress" },
-      { id: "jawline", label: "Jawline", alt: "Jawline treatment in progress" },
-      { id: "chin", label: "Chin", alt: "Chin treatment in progress" },
-      { id: "cheekbones", label: "Cheekbones", alt: "Cheekbone treatment in progress" },
-      { id: "neck", label: "Neck & Décolleté", alt: "Neck and décolleté treatment in progress" },
-      { id: "prp", label: "PRP for hair", alt: "PRP treatment for hair in progress" },
-    ],
   },
   about: {
     heading: "About Dr. Marva",
@@ -174,57 +160,27 @@ export const en: Translations = {
       },
     ],
   },
-  results: {
-    heading: "Clinical Results",
-    subtext:
-      "Every tissue responds differently. Each plan is tailored to age, facial structure and skin quality, and the images represent a possible range of outcomes — not a guarantee of an identical result.",
-    compareHint: "Hover over an image to see the result, or click to enlarge.",
+  gallery: {
+    heading: "Clinic gallery",
+    subtext: "Photographed with the patients' consent. Individual results vary.",
     beforeLabel: "Before",
     afterLabel: "After",
-    enlargeLabel: "Enlarge image",
+    enlargeLabel: "Enlarge photo",
     pauseLabel: "Pause motion",
     playLabel: "Play motion",
     items: [
-      {
-        id: "jawline",
-        imageAlt: "Jawline treatment result",
-        badge: "Jawline",
-        title: "Jawline",
-        description: "Refining the lower facial contour for a balanced, defined profile.",
-      },
-      {
-        id: "lips",
-        imageAlt: "Natural lip sculpting result",
-        badge: "Lip Sculpting",
-        title: "Natural Lip Sculpting",
-        description: "Subtle volume and border definition that preserves the mouth's proportions.",
-      },
-      {
-        id: "wrinkles",
-        imageAlt: "Expression line smoothing result",
-        badge: "Line Smoothing",
-        title: "Expression Line Smoothing",
-        description: "Softening forehead, glabellar and crow's feet lines while preserving natural expression.",
-      },
-      {
-        id: "prp",
-        imageAlt: "PRP hair treatment result",
-        badge: "PRP for Hair",
-        title: "Hair Loss Prevention & Regrowth",
-        description: "Using the body's own growth factors to slow hair loss and improve hair density.",
-      },
-      {
-        id: "skin-texture",
-        imageAlt: "Skin texture improvement result",
-        badge: "Skin Texture",
-        title: "Skin Texture & Wrinkle Improvement",
-        description: "More even, supple and radiant skin through personalized medical treatments.",
-      },
+      { kind: "pair", id: "jawline", label: "Jawline", alt: "Jawline treatment" },
+      { kind: "photo", id: "lips", label: "Lips", alt: "Lip treatment in progress" },
+      { kind: "photo", id: "jawline", label: "Jawline", alt: "Jawline treatment in progress" },
+      { kind: "photo", id: "chin", label: "Chin", alt: "Chin treatment in progress" },
+      { kind: "photo", id: "cheekbones", label: "Cheekbones", alt: "Cheekbone treatment in progress" },
+      { kind: "photo", id: "neck", label: "Neck & Décolleté", alt: "Neck and décolleté treatment in progress" },
+      { kind: "photo", id: "prp", label: "PRP for hair", alt: "PRP treatment for hair in progress" },
     ],
   },
   treatments: {
     heading: "Treatments",
-    subtext: "Every treatment is built on a clinical indication and tailored to you. Select a treatment for more details.",
+    subtext: "Every treatment is built on a clinical indication and tailored to you.",
     quickLabels: { session: "Session", downtime: "Downtime", results: "Results" },
     items: [
       {
@@ -491,7 +447,7 @@ export const en: Translations = {
   },
   materials: {
     heading: "Medical Materials & Certified Brands",
-    subtext: "We work exclusively with leading, approved brands. Select a material for more details.",
+    subtext: "We work exclusively with leading, approved brands.",
     items: [
       {
         icon: "toxin",

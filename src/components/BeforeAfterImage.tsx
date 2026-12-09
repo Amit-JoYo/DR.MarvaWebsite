@@ -55,7 +55,7 @@ export function BeforeAfterImage({
       onFocus={() => setShowAfter(true)}
       onBlur={() => setShowAfter(false)}
       aria-label={`${enlargeLabel}: ${badge}`}
-      className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-2xl border border-hairline bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-ink md:aspect-[4/3]"
+      className="group relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-hairline bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-ink"
     >
       <div className={layerClassName(!showAfter)} aria-hidden={showAfter}>
         <MediaImage src={before} alt={`${alt} — ${beforeLabel}`} label={`${badge} · ${beforeLabel}`} imgClassName={zoomClassName} />

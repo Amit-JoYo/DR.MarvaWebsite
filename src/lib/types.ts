@@ -6,13 +6,16 @@ export interface NavLink {
   label: string;
 }
 
-export interface ResultCard {
-  /** Drives the asset paths: /images/result-{id}-before.webp and /images/result-{id}-after.webp */
+/** One card in the gallery: a before/after pair, or a single photo. */
+export interface GalleryItem {
+  kind: "pair" | "photo";
+  /**
+   * Drives the asset paths: a pair uses /images/result-{id}-before.webp and -after.webp,
+   * a photo uses /images/clinic-{id}.webp.
+   */
   id: string;
-  imageAlt: string;
-  badge: string;
-  title: string;
-  description: string;
+  label: string;
+  alt: string;
 }
 
 /** Shown in the "learn more" panel of a treatment or material. */
@@ -122,12 +125,6 @@ export interface Translations {
     note: string;
     byline: string;
   };
-  clinic: {
-    heading: string;
-    subtext: string;
-    enlargeLabel: string;
-    items: { id: string; label: string; alt: string }[];
-  };
   about: {
     heading: string;
     story: string[];
@@ -149,16 +146,15 @@ export interface Translations {
     subtext: string;
     items: { question: string; answer: string }[];
   };
-  results: {
+  gallery: {
     heading: string;
     subtext: string;
-    compareHint: string;
     beforeLabel: string;
     afterLabel: string;
     enlargeLabel: string;
     pauseLabel: string;
     playLabel: string;
-    items: ResultCard[];
+    items: GalleryItem[];
   };
   treatments: {
     heading: string;

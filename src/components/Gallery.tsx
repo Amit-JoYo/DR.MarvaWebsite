@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from "react";
 import { Pause, Play } from "lucide-react";
 import { useLanguage } from "@/lib/language-context";
-import { RESULTS_WITH_PHOTOS } from "@/lib/photos";
-import type { ResultCard } from "@/lib/types";
+import type { GalleryItem } from "@/lib/types";
 import { BeforeAfterImage, resultImagePaths } from "./BeforeAfterImage";
+import { GalleryPhoto, galleryPhotoPath } from "./GalleryPhoto";
 import { MediaImage } from "./MediaImage";
 import { Modal } from "./Modal";
 
@@ -22,15 +22,16 @@ function motionDisabled() {
   );
 }
 
-export function Results() {
+export function Gallery() {
   const { t } = useLanguage();
-  const items = t.results.items.filter((item) => RESULTS_WITH_PHOTOS.includes(item.id));
+  const gallery = t.gallery;
+  const items = gallery.items;
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const [loop, setLoop] = useState({ active: false, setWidth: 0 });
   const [userPaused, setUserPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [selected, setSelected] = useState<ResultCard | null>(null);
+  const [selected, setSelected] = useState<GalleryItem | null>(null);
 
   // The loop is driven from JS (not a CSS animation) so a drag can move the same position the autoplay uses.
   const positionRef = useRef(0);
@@ -144,34 +145,30 @@ export function Results() {
 
   // Second copy makes the loop seamless; it is hidden from assistive tech and focus.
   const cards = loop.active ? [...items, ...items] : items;
-  const viewerPaths = selected ? resultImagePaths(selected.id) : null;
-
-  if (items.length === 0) return null;
+  const pairPaths = selected?.kind === "pair" ? resultImagePaths(selected.id) : null;
 
   return (
-    <section id="results" className="scroll-mt-24 border-t border-hairline">
+    <section id="gallery" className="scroll-mt-24 border-t border-hairline">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
-        <div className="max-w-2xl text-start">
-          <h2 className="font-serif text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-            {t.results.heading}
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted">{t.results.subtext}</p>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-start text-sm text-muted">{t.results.compareHint}</p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl text-start">
+            <h2 className="font-serif text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+              {gallery.heading}
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">{gallery.subtext}</p>
+          </div>
           {loop.active && (
             <button
               type="button"
               onClick={() => setUserPaused((value) => !value)}
-              className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/70 px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-sage-ink hover:text-sage-ink"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-hairline bg-white/70 px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-sage-ink hover:text-sage-ink"
             >
               {userPaused ? (
                 <Play className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               ) : (
                 <Pause className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
               )}
-              {userPaused ? t.results.playLabel : t.results.pauseLabel}
+              {userPaused ? gallery.playLabel : gallery.pauseLabel}
             </button>
           )}
         </div>
@@ -199,7 +196,7 @@ export function Results() {
               event.stopPropagation();
             }
           }}
-          className={`mt-4 overflow-hidden [container-type:inline-size] motion-reduce:touch-auto motion-reduce:overflow-x-auto ${
+          className={`mt-8 overflow-hidden [container-type:inline-size] motion-reduce:touch-auto motion-reduce:overflow-x-auto ${
             loop.active
               ? `touch-pan-y select-none [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] ${
                   dragging ? "[&_*]:!cursor-grabbing" : "cursor-grab"
@@ -207,34 +204,37 @@ export function Results() {
               : ""
           }`}
         >
-          <ul
-                      ref={trackRef}
-                      className={`flex w-max py-2 ${loop.active ? "will-change-transform" : ""}`}
-          >
+          <ul ref={trackRef} className={`flex w-max py-2 ${loop.active ? "will-change-transform" : ""}`}>
             {cards.map((item, index) => {
               const isCopy = index >= items.length;
               return (
                 <li
-                  key={`${item.id}-${isCopy ? "copy" : "main"}`}
+                  key={`${item.kind}-${item.id}-${isCopy ? "copy" : "main"}`}
                   aria-hidden={isCopy || undefined}
                   inert={isCopy}
-                  className="me-6 w-[85cqw] shrink-0 sm:w-[calc((100cqw-1.5rem)/2)] lg:w-[calc((100cqw-4.5rem)/4)] motion-reduce:data-[copy]:hidden"
+                  className="me-6 w-[70cqw] shrink-0 sm:w-[calc((100cqw-1.5rem)/2)] lg:w-[calc((100cqw-4.5rem)/4)] motion-reduce:data-[copy]:hidden"
                   data-copy={isCopy || undefined}
                 >
                   <article className="glass-card h-full rounded-2xl p-3 text-start">
-                    <BeforeAfterImage
-                      id={item.id}
-                      alt={item.imageAlt}
-                      badge={item.badge}
-                      beforeLabel={t.results.beforeLabel}
-                      afterLabel={t.results.afterLabel}
-                      enlargeLabel={t.results.enlargeLabel}
-                      onOpen={() => setSelected(item)}
-                    />
-                    <div className="px-2 pb-3 pt-4">
-                      <h3 className="font-serif text-lg font-semibold text-navy">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
-                    </div>
+                    {item.kind === "pair" ? (
+                      <BeforeAfterImage
+                        id={item.id}
+                        alt={item.alt}
+                        badge={item.label}
+                        beforeLabel={gallery.beforeLabel}
+                        afterLabel={gallery.afterLabel}
+                        enlargeLabel={gallery.enlargeLabel}
+                        onOpen={() => setSelected(item)}
+                      />
+                    ) : (
+                      <GalleryPhoto
+                        id={item.id}
+                        alt={item.alt}
+                        label={item.label}
+                        enlargeLabel={gallery.enlargeLabel}
+                        onOpen={() => setSelected(item)}
+                      />
+                    )}
                   </article>
                 </li>
               );
@@ -246,27 +246,26 @@ export function Results() {
       <Modal
         open={selected !== null}
         onClose={() => setSelected(null)}
-        title={selected?.title ?? ""}
+        title={selected?.label ?? ""}
         closeLabel={t.details.close}
-        widthClassName="w-[min(94vw,1100px)]"
+        widthClassName={pairPaths ? "w-[min(94vw,900px)]" : "w-[min(94vw,560px)]"}
       >
-        {selected && viewerPaths && (
+        {selected && pairPaths && (
           <div className="text-start">
-            <h3 className="pe-14 font-serif text-2xl font-semibold text-navy">{selected.title}</h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{selected.description}</p>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <h3 className="pe-14 font-serif text-2xl font-semibold text-navy">{selected.label}</h3>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4">
               {(
                 [
-                  [viewerPaths.before, t.results.beforeLabel],
-                  [viewerPaths.after, t.results.afterLabel],
+                  [pairPaths.before, gallery.beforeLabel],
+                  [pairPaths.after, gallery.afterLabel],
                 ] as const
               ).map(([src, label]) => (
                 <figure key={src}>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-hairline bg-slate-100">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-hairline bg-slate-100">
                     <MediaImage
                       src={src}
-                      alt={`${selected.imageAlt} — ${label}`}
-                      label={`${selected.badge} · ${label}`}
+                      alt={`${selected.alt} — ${label}`}
+                      label={`${selected.label} · ${label}`}
                       fit="contain"
                     />
                   </div>
@@ -274,6 +273,16 @@ export function Results() {
                 </figure>
               ))}
             </div>
+          </div>
+        )}
+        {selected && !pairPaths && (
+          <div className="relative mx-auto aspect-[3/4] max-h-[76dvh] overflow-hidden rounded-2xl border border-hairline bg-slate-100">
+            <MediaImage
+              src={galleryPhotoPath(selected.id)}
+              alt={selected.alt}
+              label={selected.label}
+              fit="contain"
+            />
           </div>
         )}
       </Modal>
