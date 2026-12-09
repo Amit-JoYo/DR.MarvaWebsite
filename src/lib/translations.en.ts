@@ -162,7 +162,6 @@ export const en: Translations = {
   },
   gallery: {
     heading: "Clinic gallery",
-    subtext: "Photographed with the patients' consent. Individual results vary.",
     beforeLabel: "Before",
     afterLabel: "After",
     enlargeLabel: "Enlarge photo",

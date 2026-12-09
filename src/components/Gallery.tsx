@@ -50,9 +50,10 @@ export function Gallery() {
     const viewport = viewportRef.current;
     if (!viewport) return;
     const observer = new ResizeObserver(() => {
-      const card = viewport.querySelector("li");
-      if (!card) return;
-      const setWidth = items.length * (card.getBoundingClientRect().width + CARD_GAP_PX);
+      // Cards differ in width (the before/after pair is double), so add up the first set of cards.
+      const first = Array.from(viewport.querySelectorAll("li")).slice(0, items.length);
+      if (first.length === 0) return;
+      const setWidth = first.reduce((sum, card) => sum + card.getBoundingClientRect().width + CARD_GAP_PX, 0);
       setLoop({
         active: setWidth - CARD_GAP_PX > viewport.clientWidth + EDGE_TOLERANCE_PX,
         setWidth,
@@ -151,12 +152,9 @@ export function Gallery() {
     <section id="gallery" className="scroll-mt-24 border-t border-hairline">
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl text-start">
-            <h2 className="font-serif text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
-              {gallery.heading}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-muted">{gallery.subtext}</p>
-          </div>
+          <h2 className="font-serif text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+            {gallery.heading}
+          </h2>
           {loop.active && (
             <button
               type="button"
@@ -212,15 +210,19 @@ export function Gallery() {
                   key={`${item.kind}-${item.id}-${isCopy ? "copy" : "main"}`}
                   aria-hidden={isCopy || undefined}
                   inert={isCopy}
-                  className="me-6 w-[70cqw] shrink-0 sm:w-[calc((100cqw-1.5rem)/2)] lg:w-[calc((100cqw-4.5rem)/4)] motion-reduce:data-[copy]:hidden"
+                  className={`me-6 shrink-0 motion-reduce:data-[copy]:hidden ${
+                    item.kind === "pair"
+                      ? "w-[calc(140cqw+1.5rem)] sm:w-[100cqw] lg:w-[calc((100cqw-1.5rem)/2)]"
+                      : "w-[70cqw] sm:w-[calc((100cqw-1.5rem)/2)] lg:w-[calc((100cqw-4.5rem)/4)]"
+                  }`}
                   data-copy={isCopy || undefined}
                 >
-                  <article className="glass-card h-full rounded-2xl p-3 text-start">
+                  <article className="glass-card flex h-full flex-col rounded-2xl p-3 text-start">
                     {item.kind === "pair" ? (
                       <BeforeAfterImage
                         id={item.id}
                         alt={item.alt}
-                        badge={item.label}
+                        label={item.label}
                         beforeLabel={gallery.beforeLabel}
                         afterLabel={gallery.afterLabel}
                         enlargeLabel={gallery.enlargeLabel}

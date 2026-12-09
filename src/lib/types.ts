@@ -148,7 +148,6 @@ export interface Translations {
   };
   gallery: {
     heading: string;
-    subtext: string;
     beforeLabel: string;
     afterLabel: string;
     enlargeLabel: string;

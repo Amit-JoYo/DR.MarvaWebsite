@@ -23,7 +23,7 @@ export function GalleryPhoto({ id, alt, label, enlargeLabel, onOpen }: GalleryPh
       onClick={onOpen}
       aria-haspopup="dialog"
       aria-label={`${enlargeLabel}: ${label}`}
-      className="group relative block aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-2xl border border-hairline bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-ink"
+      className="group relative block aspect-[3/4] w-full flex-1 cursor-zoom-in overflow-hidden rounded-2xl border border-hairline bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-ink"
     >
       <MediaImage
         src={galleryPhotoPath(id)}

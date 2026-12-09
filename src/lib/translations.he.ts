@@ -162,7 +162,6 @@ export const he: Translations = {
   },
   gallery: {
     heading: "גלריית הקליניקה",
-    subtext: "צולם בהסכמת המטופלים. התוצאות משתנות מאדם לאדם.",
     beforeLabel: "לפני",
     afterLabel: "אחרי",
     enlargeLabel: "הגדלת תמונה",
