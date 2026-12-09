@@ -54,7 +54,6 @@ export interface MaterialCard {
 }
 
 export interface FooterCopy {
-  license: string;
   hoursTitle: string;
   hours: string[];
   locationTitle: string;

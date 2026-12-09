@@ -659,7 +659,6 @@ export const he: Translations = {
     },
   },
   footer: {
-    license: "רופאה מורשית מס' רישיון XXXXX",
     hoursTitle: "קבלה",
     hours: ["בתיאום מראש בלבד"],
     locationTitle: "איפה מקבלת",

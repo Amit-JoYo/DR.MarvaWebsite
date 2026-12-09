@@ -22,7 +22,6 @@ export function Footer() {
             <Link href={`/${lang}/`} prefetch={false} aria-label={brand} className="inline-block">
               <BrandMark {...LOGO_FULL} label={brand} className="w-56 sm:w-64" />
             </Link>
-            <p className="mt-4 text-sm text-muted">{footer.license}</p>
           </div>
 
           <div>

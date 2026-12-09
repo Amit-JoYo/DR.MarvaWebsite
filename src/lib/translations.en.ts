@@ -659,7 +659,6 @@ export const en: Translations = {
     },
   },
   footer: {
-    license: "Licensed Physician No. XXXXX",
     hoursTitle: "Appointments",
     hours: ["By prior appointment only"],
     locationTitle: "Where I see patients",
