@@ -9,13 +9,15 @@ interface BrandMarkProps {
   className?: string;
   /** Width / height of the image file. */
   ratio: number;
+  /** Which design-panel size slider applies to this logo. */
+  scaleVar?: "--dm-logo-mark-scale" | "--dm-logo-full-scale";
 }
 
 /**
  * Paints a transparent logo in the current text colour (via a CSS mask), so it follows the palette,
  * the accessibility high-contrast mode instead of staying a fixed navy.
  */
-export function BrandMark({ src, label, className = "", ratio }: BrandMarkProps) {
+export function BrandMark({ src, label, className = "", ratio, scaleVar = "--dm-logo-mark-scale" }: BrandMarkProps) {
   const url = `url("${withBase(src)}")`;
 
   return (
@@ -33,11 +35,13 @@ export function BrandMark({ src, label, className = "", ratio }: BrandMarkProps)
         maskPosition: "center",
         WebkitMaskSize: "contain",
         maskSize: "contain",
+        backgroundColor: "var(--logo-color, var(--color-navy))",
+        zoom: `var(${scaleVar}, 1)`,
       }}
-      className={`inline-block bg-navy ${className}`}
+      className={`inline-block ${className}`}
     />
   );
 }
 
 export const LOGO_MARK = { src: "/images/logo-mark.png", ratio: 346 / 420 } as const;
-export const LOGO_FULL = { src: "/images/logo-full.png", ratio: 1000 / 700 } as const;
+export const LOGO_FULL = { src: "/images/logo-full.png", ratio: 1400 / 1137, scaleVar: "--dm-logo-full-scale" } as const;

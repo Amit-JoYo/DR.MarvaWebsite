@@ -48,7 +48,7 @@ export default async function AccessibilityPage({ params }: RouteParams) {
         <Link
           href={`/${lang}/`}
           prefetch={false}
-          className="mt-12 inline-flex rounded-full border border-navy px-6 py-3 text-sm font-medium text-navy transition-colors hover:border-sage-ink hover:text-sage-ink"
+          className="mt-12 inline-flex btn-outline px-6 py-3 text-sm font-medium transition-colors"
         >
           {accessibility.backHome}
         </Link>

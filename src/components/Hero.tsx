@@ -46,14 +46,14 @@ export function Hero() {
               href={getWhatsAppLink(t.contact.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-navy px-7 py-3 text-base font-medium text-white shadow-sm transition-colors hover:bg-sage-ink"
+              className="inline-flex min-h-12 items-center gap-2.5 btn-primary px-7 py-3 text-base font-medium shadow-sm transition-colors"
             >
               <MessageCircle className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               {t.hero.cta}
             </a>
             <a
               href="#gallery"
-              className="inline-flex min-h-12 items-center rounded-full border border-navy px-7 py-3 text-base font-medium text-navy transition-colors hover:border-sage-ink hover:text-sage-ink"
+              className="inline-flex min-h-12 items-center btn-outline px-7 py-3 text-base font-medium transition-colors"
             >
               {t.hero.secondaryCta}
             </a>

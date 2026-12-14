@@ -5,7 +5,7 @@
   --foreground: #1b3a2a;
 }
 
-/* Plain @theme (not inline) so utilities read var(--color-*), which lets the high-contrast mode override them. */
+/* Plain @theme (not inline) so utilities read var(--color-*), letting the high-contrast mode and the design panel override them. */
 @theme static {
   --color-porcelain: #f3f6f1;
   --color-surface: #ffffff;
@@ -28,12 +28,14 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-assistant);
-  --font-serif: var(--font-source-serif), var(--font-frank-ruhl), Georgia, serif;
+  /* --dm-* are set live by the design panel; unset, they fall back to the site fonts. */
+  --font-sans: var(--dm-body, var(--font-assistant));
+  --font-serif: var(--dm-heading, var(--font-source-serif), var(--font-frank-ruhl), Georgia, serif);
 }
 
 html {
   scroll-padding-top: 5rem;
+  font-size: calc(100% * var(--dm-base, 1));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -53,7 +55,41 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--foreground);
-  font-family: var(--font-assistant), Arial, Helvetica, sans-serif;
+  font-family: var(--dm-body, var(--font-assistant)), Arial, Helvetica, sans-serif;
+}
+
+/* Design-panel heading size; scoped to page content so the panel itself is not rescaled. */
+main h1,
+main h2,
+main h3,
+footer h3 {
+  zoom: var(--dm-heading-scale, 1);
+}
+
+/* Buttons. Every --btn-* / --dm-btn-* is optional (set live by the design panel); the fallbacks are the site look. */
+@utility btn-primary {
+  background-color: var(--btn-primary-bg, var(--color-navy));
+  color: var(--btn-primary-text, #ffffff);
+  border: var(--dm-btn-primary-width, 0px) solid var(--btn-primary-border, var(--btn-primary-bg, var(--color-navy)));
+  border-radius: var(--dm-btn-radius, 9999px);
+  zoom: var(--dm-btn-scale, 1);
+
+  &:hover {
+    background-color: var(--btn-primary-hover, var(--color-sage-ink));
+    border-color: var(--btn-primary-border, var(--btn-primary-hover, var(--color-sage-ink)));
+  }
+}
+
+@utility btn-outline {
+  color: var(--btn-outline-text, var(--color-navy));
+  border: var(--dm-btn-outline-width, 1px) solid var(--btn-outline-color, var(--color-navy));
+  border-radius: var(--dm-btn-radius, 9999px);
+  zoom: var(--dm-btn-scale, 1);
+
+  &:hover {
+    border-color: var(--btn-outline-hover, var(--color-sage-ink));
+    color: var(--btn-outline-hover, var(--color-sage-ink));
+  }
 }
 
 @utility glass-card {
@@ -71,18 +107,27 @@ body {
 /* ---- Accessibility toolbar modes (classes are toggled on <html> by AccessibilityMenu) ---- */
 
 html.a11y-text-1 {
-  font-size: 112.5%;
+  font-size: calc(112.5% * var(--dm-base, 1));
 }
 
 html.a11y-text-2 {
-  font-size: 125%;
+  font-size: calc(125% * var(--dm-base, 1));
 }
 
 html.a11y-text-3 {
-  font-size: 150%;
+  font-size: calc(150% * var(--dm-base, 1));
 }
 
+/* !important so high contrast also wins over colors set inline by the design panel. */
 html.a11y-contrast {
+  --btn-primary-bg: #000000 !important;
+  --btn-primary-text: #ffffff !important;
+  --btn-primary-hover: #1f3a1b !important;
+  --btn-primary-border: #000000 !important;
+  --btn-outline-color: #000000 !important;
+  --btn-outline-text: #000000 !important;
+  --btn-outline-hover: #1f3a1b !important;
+  --logo-color: #000000 !important;
   --color-navy: #000000 !important;
   --color-muted: #111111 !important;
   --color-sage: #3f5a3a !important;

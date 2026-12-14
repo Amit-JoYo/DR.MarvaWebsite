@@ -28,7 +28,7 @@ export function StickyContact() {
     ? "pointer-events-none translate-y-4 opacity-0"
     : "translate-y-0 opacity-100";
   const baseButton =
-    "inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium transition-colors";
+    "inline-flex items-center justify-center gap-2 text-sm font-medium transition-colors";
 
   return (
     <div
@@ -42,14 +42,14 @@ export function StickyContact() {
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${baseButton} flex-1 bg-navy px-6 py-3 text-white hover:bg-sage-ink md:flex-none md:py-3.5 md:shadow-lg`}
+        className={`${baseButton} btn-primary flex-1 px-6 py-3 md:flex-none md:py-3.5 md:shadow-lg`}
       >
         <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
         {t.stickyBar.whatsapp}
       </a>
       <a
         href={`tel:${CLINIC_PHONE_TEL}`}
-        className={`${baseButton} flex-1 border border-navy bg-white/80 px-6 py-3 text-navy hover:border-sage-ink hover:text-sage-ink md:flex-none md:py-3.5 md:shadow-lg`}
+        className={`${baseButton} btn-outline flex-1 bg-white/80 px-6 py-3 md:flex-none md:py-3.5 md:shadow-lg`}
       >
         <Phone className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
         {t.stickyBar.call}

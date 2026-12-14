@@ -20,7 +20,7 @@ export function Footer() {
         <div className="grid gap-10 text-start sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <Link href={`/${lang}/`} prefetch={false} aria-label={brand} className="inline-block">
-              <BrandMark {...LOGO_FULL} label={brand} className="w-56 sm:w-64" />
+              <BrandMark {...LOGO_FULL} label={brand} className="w-44 sm:w-52" />
             </Link>
           </div>
 

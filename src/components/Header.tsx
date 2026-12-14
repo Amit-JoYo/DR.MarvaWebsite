@@ -48,7 +48,7 @@ export function Header() {
             href={getWhatsAppLink(t.contact.whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-11 items-center rounded-full bg-navy px-5 text-sm font-medium text-white transition-colors hover:bg-sage-ink lg:inline-flex"
+            className="hidden min-h-11 items-center btn-primary px-5 text-sm font-medium transition-colors lg:inline-flex"
           >
             {t.header.cta}
           </a>

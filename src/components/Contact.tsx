@@ -33,7 +33,7 @@ export function Contact() {
                 href={getWhatsAppLink(contact.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full bg-navy px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-sage-ink"
+                className="mt-6 inline-flex min-h-11 items-center gap-2.5 btn-primary px-6 py-3 text-sm font-medium transition-colors"
               >
                 <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
                 {contact.whatsappCta}
